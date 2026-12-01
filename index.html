@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saadsheikh.bond/">
   <meta property="og:site_name" content="SAAD SHEIKH">
-  <meta property="og:title" content="SAAD SHEIKH – Web Developer from Faridpur">
+  <meta property="og:title" content="SAAD SHEIKH | Front-End Developer in Training">
   <meta property="og:description" content="Portfolio of Saad Sheikh, a front-end developer in training and Electrical Engineering diploma student from Faridpur, Bangladesh.">
   <meta property="og:image" content="https://saadsheikh.bond/assets/images/og-image.jpg">
   <meta property="og:locale" content="en_US">
@@ -25,7 +25,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Saad Sheikh standing on a rooftop at sunset">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SAAD SHEIKH – Web Developer from Faridpur">
+  <meta name="twitter:title" content="SAAD SHEIKH | Front-End Developer in Training">
   <meta name="twitter:description" content="Portfolio of Saad Sheikh, a front-end developer in training and Electrical Engineering diploma student from Faridpur, Bangladesh.">
   <meta name="twitter:image" content="https://saadsheikh.bond/assets/images/og-image.jpg">
   <link rel="canonical" href="https://saadsheikh.bond/">
@@ -40,13 +40,20 @@
   <link rel="preload" as="image" type="image/webp" href="assets/images/hero-cutout-480.webp" imagesrcset="assets/images/hero-cutout-480.webp 480w, assets/images/hero-cutout-720.webp 720w, assets/images/hero-cutout.webp 961w" imagesizes="(max-width: 600px) 80vw, 480px">
   <link rel="stylesheet" href="css/icons.css?v=icons-v19">
   <link rel="stylesheet" href="css/style.css?v=portfolio-pro-v25">
+  <link rel="stylesheet" href="css/immersive.css?v=3d-v5">
+  <link rel="stylesheet" href="css/premium.css?v=motion-v4">
+  <link rel="stylesheet" href="css/polish.css?v=polish-v1">
+  <link rel="stylesheet" href="css/refine.css?v=refine-v7">
+  <link rel="stylesheet" href="css/final-fixes.css?v=final-v3">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://saadsheikh.bond/#website", "url": "https://saadsheikh.bond/", "name": "SAAD SHEIKH", "alternateName": ["Saad Sheikh", "SAAD SHEIKH"], "description": "Portfolio of Saad Sheikh, a front-end developer in training from Faridpur, Bangladesh.", "inLanguage": "en"}, {"@type": "Person", "@id": "https://saadsheikh.bond/#person", "name": "Saad Sheikh", "url": "https://saadsheikh.bond/", "image": "https://saadsheikh.bond/assets/images/about-720.jpg", "jobTitle": "Front-End Developer in Training", "affiliation": {"@type": "CollegeOrUniversity", "name": "Faridpur Polytechnic Institute"}, "knowsAbout": ["Web development", "HTML", "CSS", "JavaScript", "Electrical engineering"], "address": {"@type": "PostalAddress", "addressLocality": "Faridpur", "addressCountry": "BD"}, "sameAs": ["https://github.com/ahmadsaad8420-stack", "https://t.me/saadahmad9k", "https://www.facebook.com/share/1aUYR12oY3/"]}]}</script>
-  <title>SAAD SHEIKH – Web Developer from Faridpur</title>
+  <title>SAAD SHEIKH | Front-End Developer in Training</title>
 </head>
-<body class="is-loading">
+<body class="is-loading immersive">
+  <canvas class="scene-canvas" id="sceneCanvas" aria-hidden="true"></canvas>
+  <div class="scene-vignette" aria-hidden="true"></div>
   <div class="site-loader" id="siteLoader" role="status" aria-label="Loading portfolio">
     <div class="loader-orb" aria-hidden="true"><span></span><span></span><span></span></div>
-    <strong>SAAD <span>SHEIKH</span></strong><small>Building a better experience</small>
+    <strong>SAAD <span>SHEIKH</span></strong><small>Front-End Developer in Training, Faridpur</small>
     <div class="loader-track"><i></i></div><span class="loader-percent" id="loaderPercent" aria-hidden="true">0%</span>
   </div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
@@ -93,17 +100,16 @@
       <canvas class="hero-scene" id="heroScene" aria-hidden="true"></canvas>
       <div class="container hero__layout">
         <div class="hero__content reveal">
-          <p class="hero-greeting">HELLO, I'M</p>
-          <span class="status-pill"><i class="fa-solid fa-circle" aria-hidden="true"></i> Open to internship opportunities</span>
-          <h1 id="hero-title">Saad <span>Sheikh</span></h1>
+          <p class="hero__greeting">Hi, I'm <span class="hero__wave" aria-hidden="true">👋</span></p>
+          <h1 id="hero-title" class="logo-name"><img class="logo-name__light" src="assets/images/saad-sheikh-logo.png" alt="Saad Sheikh" width="1400" height="480" fetchpriority="high" decoding="async"><img class="logo-name__dark" src="assets/images/saad-sheikh-logo-dark.png?v=2" alt="" aria-hidden="true" width="1400" height="480" decoding="async"></h1>
           <p class="hero__role"><span id="typingText">Front-End Developer in Training</span><span class="typing-caret" aria-hidden="true"></span></p>
-          <p class="hero__intro">I build responsive, accessible websites with HTML, CSS and JavaScript. I'm studying Electrical Engineering at Faridpur Polytechnic Institute, Bangladesh, and looking for an internship to grow as a front-end developer.</p>
+          <p class="hero__intro">I build websites with HTML, CSS and JavaScript, and I'm studying Electrical Engineering at Faridpur Polytechnic Institute in Bangladesh. I'm looking for an internship where I can learn on real front-end work.</p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#contact"><span>Let's Talk</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="button button--link" href="#projects"><span>View Projects</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+            <a class="button button--primary" href="#contact"><span>Let's talk</span></a>
+            <a class="button button--link" href="#projects"><span>View projects</span></a>
             <a class="button button--secondary" href="assets/cv/Saad-Sheikh-CV.pdf" download><span>Download CV</span><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></a>
           </div>
-          <div class="social-links" role="group" aria-label="Social links"><span class="social-label">Check Out My</span><span class="social-line" aria-hidden="true"></span>
+          <div class="social-links" role="group" aria-label="Social links"><span class="social-label">Find me on</span><span class="social-line" aria-hidden="true"></span>
             <a href="https://www.facebook.com/share/1aUYR12oY3/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-tooltip="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
             <a href="https://m.me/s4admp4" data-contact="messenger" aria-label="Message Saad on Messenger" data-tooltip="Messenger"><img class="messenger-brand-icon" src="assets/icons/facebook-messenger.svg" alt="" width="24" height="24"></a>
             <a href="#contact" data-contact="email" aria-label="Send email" data-tooltip="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
@@ -116,6 +122,8 @@
 
         <div class="hero__visual reveal reveal--delay">
           <div class="hero-photo-3d" id="heroPhoto3D">
+            <span class="hero-halo" aria-hidden="true"></span>
+            <span class="hero-plate" aria-hidden="true"></span>
             <div class="portrait-orbit" aria-hidden="true">
               <span class="portrait-orbit__ring portrait-orbit__ring--horizontal"></span>
               <span class="portrait-orbit__ring portrait-orbit__ring--vertical"></span>
@@ -125,8 +133,10 @@
             <button class="hero-photo-btn" id="heroPhotoBtn" type="button" aria-label="Enable motion-based 3D effect" title="Tap to enable motion-based 3D">
               <picture><source type="image/webp" srcset="assets/images/hero-cutout-480.webp 480w, assets/images/hero-cutout-720.webp 720w, assets/images/hero-cutout.webp 961w" sizes="(max-width: 600px) 80vw, 480px"><img src="assets/images/hero-cutout-480.png" srcset="assets/images/hero-cutout-480.png 480w, assets/images/hero-cutout-720.png 720w, assets/images/hero-cutout.png 961w" sizes="(max-width: 600px) 80vw, 480px" alt="Saad Sheikh wearing glasses and a cap" class="profile-photo" width="961" height="1169" fetchpriority="high" decoding="async"></picture>
             </button>
-            <span class="photo-hello">Hello <span class="photo-hello__wave" aria-hidden="true">👋</span></span>
             <span class="photo-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Faridpur, BD</span>
+            <span class="hero-chip hero-chip--a" aria-hidden="true">HTML</span>
+            <span class="hero-chip hero-chip--b" aria-hidden="true">CSS</span>
+            <span class="hero-chip hero-chip--c" aria-hidden="true">JS</span>
           </div>
         </div>
       </div>
@@ -136,18 +146,17 @@
     <section class="section section--alt about-3d-section" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow">A little about me</p>
-          <h2 id="about-title">About <span>Me</span></h2>
-          <p>I’m focused on learning, exploring technology and developing practical skills for the digital world.</p>
+          <h2 id="about-title">About me</h2>
+          <p>A diploma student who builds websites on the side.</p>
         </div>
         <div class="about-copy about-copy--full reveal">
-          <p class="lead">My name is Saad Sheikh and I am from Faridpur, Bangladesh. I am focused on learning, exploring technology and developing my skills for the digital world.</p>
-          <p>My interests include computers, web development, digital creativity and learning new technologies. I enjoy experimenting with ideas and gradually turning what I learn into useful, polished experiences. Alongside web development, I am studying Electrical Engineering, which gives me an interest in how hardware and software meet.</p>
+          <p class="lead">I'm Saad, from Faridpur, Bangladesh. I study Electrical Engineering, and in my free time I teach myself how websites are built.</p>
+          <p>I like computers and the web, and I learn best by making things: a calculator, a weather page, a QR tool. Studying electrical engineering has made me curious about where hardware and software meet, so I try to keep one foot in each.</p>
         </div>
         <div class="about-bottom-grid about-3d-grid">
           <div class="about-photo-card about-3d-card reveal" data-tilt-card>
             <picture><source srcset="assets/images/about-480.webp 480w, assets/images/about-720.webp 720w" sizes="(max-width: 600px) 90vw, 420px" type="image/webp"><img src="assets/images/about-720.jpg" srcset="assets/images/about-480.jpg 480w, assets/images/about-720.jpg 720w" sizes="(max-width: 600px) 90vw, 420px" alt="Saad Sheikh standing on a rooftop at sunset" loading="lazy" decoding="async" width="720" height="1279"></picture>
-            <div class="about-photo-caption"><span>LEARNING</span><strong>Creating. Exploring. Improving.</strong></div>
+            <div class="about-photo-caption"><strong>Faridpur, at sunset</strong></div>
           </div>
           <div class="info-grid reveal reveal--delay">
             <div class="info-card"><div class="info-card__icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div><span>Location</span><strong>Faridpur, Bangladesh</strong></div>
@@ -162,15 +171,14 @@
     <section class="section" id="what-i-do" aria-labelledby="what-title">
       <div class="container">
         <div class="section-heading section-heading--center reveal">
-          <p class="eyebrow">Current interests</p>
-          <h2 id="what-title">What I <span>Do</span></h2>
-          <p>Areas I’m exploring and developing through practice, curiosity and hands-on learning.</p>
+          <h2 id="what-title">What I do</h2>
+          <p>The four things I spend most of my time on.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card reveal"><span class="service-number">01</span><div class="service-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div><h3>Web Development</h3><p>Exploring modern websites and learning how web technologies work together.</p></article>
-          <article class="service-card reveal reveal--delay-1"><span class="service-number">02</span><div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div><h3>Digital Creativity</h3><p>Interested in creating useful and visually engaging digital experiences.</p></article>
-          <article class="service-card reveal reveal--delay-2"><span class="service-number">03</span><div class="service-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></div><h3>Technology</h3><p>Exploring computers, software and modern technology with a practical mindset.</p></article>
-          <article class="service-card reveal reveal--delay-3"><span class="service-number">04</span><div class="service-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div><h3>Continuous Learning</h3><p>Learning new skills and improving through experimentation, repetition and practice.</p></article>
+          <article class="service-card reveal"><div class="service-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div><div><h3>Web development</h3><p>Small sites and tools written by hand in HTML, CSS and JavaScript, without frameworks.</p></div></article>
+          <article class="service-card reveal reveal--delay-1"><div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div><div><h3>Interface design</h3><p>Trying out layout, colour and motion until a page feels easy and pleasant to use.</p></div></article>
+          <article class="service-card reveal reveal--delay-2"><div class="service-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></div><div><h3>Hardware and software</h3><p>My engineering course keeps me curious about the electronics behind the screen.</p></div></article>
+          <article class="service-card reveal reveal--delay-3"><div class="service-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div><div><h3>Practice</h3><p>I rebuild things until they work, then try to make them simpler.</p></div></article>
         </div>
       </div>
     </section>
@@ -178,36 +186,41 @@
     <section class="section section--alt" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow">Learning path</p>
-          <h2 id="skills-title">Skills &amp; <span>Learning</span></h2>
-          <p>The tools I use every day and the areas I am working on next.</p>
+          <h2 id="skills-title">Skills and tools</h2>
+          <p>What I use every day, and what I'm learning next.</p>
         </div>
         <div class="skills-orbit-wrap reveal" role="group" aria-label="Interactive 3D technology skills sphere">
           <div class="skills-orbit" id="skillsOrbit">
-            <div class="orbit-core"><span>SAAD</span><small>TECH UNIVERSE</small></div>
+            <div class="orbit-core"><span>SAAD</span><small>WEB DEVELOPMENT</small></div>
             <span class="orbit-tag tag-html">HTML5</span><span class="orbit-tag tag-css">CSS3</span>
             <span class="orbit-tag tag-js">JavaScript</span><span class="orbit-tag tag-git">Git</span>
             <span class="orbit-tag tag-gh">GitHub</span><span class="orbit-tag tag-vs">VS Code</span>
             <span class="orbit-tag tag-ui">Responsive UI</span><span class="orbit-tag tag-web">Web</span>
           </div>
-          <p><span class="motion-help-desktop">Move your pointer around the sphere to explore</span><span class="motion-help-mobile">Tilt your phone to explore; tap the portrait if motion access is requested.</span></p>
+          <p><span class="motion-help-desktop">Move your pointer over it to look around</span><span class="motion-help-mobile">Drag the globe to turn it.</span></p>
         </div>
         <div class="skills-layout">
           <div class="skill-grid">
-            <article class="skill-card reveal"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-html5" aria-hidden="true"></i></span><span>Practicing</span></div><h3>HTML</h3><p>Building semantic page structures.</p></article>
-            <article class="skill-card reveal reveal--delay-1"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></span><span>Practicing</span></div><h3>CSS</h3><p>Exploring responsive visual design.</p></article>
-            <article class="skill-card reveal reveal--delay-2"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-js" aria-hidden="true"></i></span><span>Growing</span></div><h3>JavaScript</h3><p>Learning interactivity and logic.</p></article>
-            <article class="skill-card reveal"><div class="skill-card__top"><span class="skill-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><span>Studying</span></div><h3>Electrical Engineering</h3><p>My diploma subject at Faridpur Polytechnic.</p></article>
-            <article class="skill-card reveal"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-git-alt" aria-hidden="true"></i></span><span>Practicing</span></div><h3>Git</h3><p>Tracking changes and versions.</p></article>
-            <article class="skill-card reveal reveal--delay-1"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span><span>Practicing</span></div><h3>GitHub</h3><p>Hosting and sharing code.</p></article>
-            <article class="skill-card reveal reveal--delay-2"><div class="skill-card__top"><span class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><span>Using</span></div><h3>VS Code</h3><p>My everyday code editor.</p></article>
-            <article class="skill-card reveal"><div class="skill-card__top"><span class="skill-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span><span>Practicing</span></div><h3>Responsive Design</h3><p>Making layouts work on every screen.</p></article>
+            <div class="skill-group" role="group" aria-label="Front-End Core"><h3 class="skill-group__title">Front-End Core</h3><div class="skill-group__grid">
+              <article class="skill-card reveal"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-html5" aria-hidden="true"></i></span><span>Practicing</span></div><h3>HTML</h3><p>Building semantic page structures.</p></article>
+              <article class="skill-card reveal reveal--delay-1"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></span><span>Practicing</span></div><h3>CSS</h3><p>Exploring responsive visual design.</p></article>
+              <article class="skill-card reveal reveal--delay-2"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-js" aria-hidden="true"></i></span><span>Growing</span></div><h3>JavaScript</h3><p>Learning interactivity and logic.</p></article>
+              <article class="skill-card reveal"><div class="skill-card__top"><span class="skill-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span><span>Practicing</span></div><h3>Responsive Design</h3><p>Making layouts work on every screen.</p></article>
+            </div></div>
+            <div class="skill-group" role="group" aria-label="Tools &amp; Workflow"><h3 class="skill-group__title">Tools &amp; Workflow</h3><div class="skill-group__grid">
+              <article class="skill-card reveal"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-git-alt" aria-hidden="true"></i></span><span>Practicing</span></div><h3>Git</h3><p>Tracking changes and versions.</p></article>
+              <article class="skill-card reveal reveal--delay-1"><div class="skill-card__top"><span class="skill-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span><span>Practicing</span></div><h3>GitHub</h3><p>Hosting and sharing code.</p></article>
+              <article class="skill-card reveal reveal--delay-2"><div class="skill-card__top"><span class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><span>Using</span></div><h3>VS Code</h3><p>My everyday code editor.</p></article>
+            </div></div>
+            <div class="skill-group" role="group" aria-label="Engineering"><h3 class="skill-group__title">Engineering</h3><div class="skill-group__grid">
+              <article class="skill-card reveal"><div class="skill-card__top"><span class="skill-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><span>Studying</span></div><h3>Electrical Engineering</h3><p>My diploma subject at Faridpur Polytechnic.</p></article>
+            </div></div>
           </div>
           <aside class="learning-dashboard reveal reveal--delay-2" aria-label="Current learning dashboard">
-            <div class="dashboard__header"><span>CURRENTLY LEARNING</span><i class="fa-solid fa-arrow-up-right-dots" aria-hidden="true"></i></div>
-            <div class="dashboard__title">Learning<br><em>• Practicing • Improving</em></div>
+            <div class="dashboard__header"><span>Learning right now</span><i class="fa-solid fa-arrow-up-right-dots" aria-hidden="true"></i></div>
+            <div class="dashboard__title">Still a student,<br>still building.</div>
             <div class="learning-list">
-              <div><span>HTML</span><b>01</b></div><div><span>CSS</span><b>02</b></div><div><span>JavaScript</span><b>03</b></div><div><span>Web Development</span><b>04</b></div><div><span>Modern UI Design</span><b>05</b></div><div><span>Basic Programming</span><b>06</b></div>
+              <div><span>JavaScript logic and APIs</span></div><div><span>Responsive layouts</span></div><div><span>Git and GitHub workflow</span></div><div><span>Accessibility basics</span></div><div><span>Programming fundamentals</span></div>
             </div>
           </aside>
         </div>
@@ -217,15 +230,14 @@
     <section class="section" id="journey" aria-labelledby="journey-title">
       <div class="container">
         <div class="section-heading section-heading--center reveal">
-          <p class="eyebrow">The road ahead</p>
-          <h2 id="journey-title">My <span>Journey</span></h2>
-          <p>A simple timeline of where I am learning, exploring and heading next.</p>
+          <h2 id="journey-title">How I got here</h2>
+          <p>Where I study, what pulled me in, and where I'm going.</p>
         </div>
         <div class="timeline">
-          <article class="timeline-item reveal"><div class="timeline-marker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><div class="timeline-card"><span>01 · EDUCATION</span><h3>Diploma in Electrical Engineering - 3rd Semester</h3><p class="education-college">Faridpur Polytechnic Institute</p></div></article>
-          <article class="timeline-item reveal reveal--delay-1"><div class="timeline-marker"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div><div class="timeline-card"><span>02 · INTEREST</span><h3>Technology Interest</h3><p>Exploring computers, technology and digital creativity.</p></div></article>
-          <article class="timeline-item reveal reveal--delay-2"><div class="timeline-marker"><i class="fa-solid fa-code" aria-hidden="true"></i></div><div class="timeline-card"><span>03 · LEARNING</span><h3>Web Development</h3><p>Learning HTML, CSS and JavaScript through practice.</p></div></article>
-          <article class="timeline-item reveal reveal--delay-3"><div class="timeline-marker"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div><div class="timeline-card"><span>04 · FUTURE</span><h3>Future Projects</h3><p>Building practical projects and continuing to improve.</p></div></article>
+          <article class="timeline-item reveal"><div class="timeline-marker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><div class="timeline-card"><span>Studying</span><h3>Diploma in Electrical Engineering - 3rd Semester</h3><p class="education-college">Faridpur Polytechnic Institute</p></div></article>
+          <article class="timeline-item reveal reveal--delay-1"><div class="timeline-marker"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div><div class="timeline-card"><span>Curious about</span><h3>Computers and the web</h3><p>Wanting to know how computers and websites actually work.</p></div></article>
+          <article class="timeline-item reveal reveal--delay-2"><div class="timeline-marker"><i class="fa-solid fa-code" aria-hidden="true"></i></div><div class="timeline-card"><span>Learning</span><h3>Front-end development</h3><p>HTML, CSS and JavaScript, one small project at a time.</p></div></article>
+          <article class="timeline-item reveal reveal--delay-3"><div class="timeline-marker"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div><div class="timeline-card"><span>Next</span><h3>An internship</h3><p>Working with a team on real projects and getting feedback on my code.</p></div></article>
         </div>
       </div>
     </section>
@@ -233,9 +245,8 @@
     <section class="section section--alt" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow">Projects</p>
-          <h2 id="projects-title">Selected <span>Projects</span></h2>
-          <p>Explore my published apps and experiments on GitHub.</p>
+          <h2 id="projects-title">Projects</h2>
+          <p id="projects-intro">Six things I've built and published. Each one is live and the code is open.</p>
         </div>
         <div class="filter-bar reveal" role="group" aria-label="Filter projects">
           <button class="filter-button active" type="button" aria-pressed="true" data-filter="all">All</button>
@@ -249,17 +260,16 @@
     <section class="section goals-section" id="goals" aria-labelledby="goals-title">
       <div class="container goals-grid">
         <div class="goals-copy reveal">
-          <p class="eyebrow">Looking forward</p>
-          <h2 id="goals-title">Where I'm <span>Heading</span></h2>
-          <p class="lead">The goal is simple: keep learning, build real things and become more capable with every project.</p>
-          <p>I’m treating development as a long-term learning journey. These goals are future-focused rather than claims about work already completed.</p>
-          <a class="button button--primary" href="#contact">Let's Connect <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <h2 id="goals-title">What's next</h2>
+          <p class="lead">I want to keep building, and get better with every project.</p>
+          <p>These are things I'm working towards, not things I've already done.</p>
+          <a class="button button--primary" href="#contact"><span>Get in touch</span></a>
         </div>
         <div class="goal-list reveal reveal--delay">
-          <article><span>01</span><div><h3>Become a skilled developer</h3><p>Build a stronger foundation through consistent practice.</p></div></article>
-          <article><span>02</span><div><h3>Build real-world projects</h3><p>Turn learning into practical, useful experiences.</p></div></article>
-          <article><span>03</span><div><h3>Improve JavaScript skills</h3><p>Get more comfortable with logic, interaction and APIs.</p></div></article>
-          <article><span>04</span><div><h3>Explore modern web technologies</h3><p>Stay curious about better tools and workflows.</p></div></article>
+          <article><div><h3>Get a first internship</h3><p>Learn how a real team plans, builds and reviews front-end work.</p></div></article>
+          <article><div><h3>Get comfortable with JavaScript</h3><p>Logic, events, and working with APIs without copying a tutorial.</p></div></article>
+          <article><div><h3>Build something other people use</h3><p>Move from practice projects to a tool that solves a real problem.</p></div></article>
+          <article><div><h3>Keep up with the web</h3><p>Try new tools and browser features as they become useful.</p></div></article>
         </div>
       </div>
     </section>
@@ -268,8 +278,8 @@
       <div class="container">
         <div class="github-card reveal">
           <div class="github-card__icon"><i class="fa-brands fa-github" aria-hidden="true"></i></div>
-          <div><p class="eyebrow">Open source &amp; learning</p><h2 id="github-title">Find me on <span>GitHub</span></h2><p>Visit my profile to explore my repositories, coding practice and future projects.</p></div>
-          <a class="button button--secondary" href="https://github.com/ahmadsaad8420-stack" target="_blank" rel="noopener noreferrer"><span>Visit GitHub</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <div><h2 id="github-title">My code is on GitHub</h2><p>Repositories, practice code and whatever I'm working on this week.</p></div>
+          <a class="button button--secondary" href="https://github.com/ahmadsaad8420-stack" target="_blank" rel="noopener noreferrer"><span>Open GitHub</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         </div>
         <div id="githubStats" class="github-stats reveal" hidden></div>
       </div>
@@ -277,18 +287,17 @@
 
 
     <section class="section" id="achievements" aria-labelledby="ach-title" hidden>
-      <div class="container"><div class="section-heading section-heading--center reveal"><p class="eyebrow">Milestones</p><h2 id="ach-title">Certificates &amp; <span>Achievements</span></h2></div><div class="info-grid" id="achievementGrid"></div></div>
+      <div class="container"><div class="section-heading section-heading--center reveal"><h2 id="ach-title">Certificates and achievements</h2></div><div class="info-grid" id="achievementGrid"></div></div>
     </section>
     <section class="section section--alt" id="testimonials" aria-labelledby="tes-title" hidden>
-      <div class="container"><div class="section-heading section-heading--center reveal"><p class="eyebrow">Feedback</p><h2 id="tes-title">What People <span>Say</span></h2></div><div class="info-grid" id="testimonialGrid"></div></div>
+      <div class="container"><div class="section-heading section-heading--center reveal"><h2 id="tes-title">What people say</h2></div><div class="info-grid" id="testimonialGrid"></div></div>
     </section>
 
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="section-heading section-heading--center reveal">
-          <p class="eyebrow">Get in touch</p>
-          <h2 id="contact-title">Let's <span>Connect</span></h2>
-          <p>Have a question, idea or project in mind? Get in touch by email, Facebook or Messenger.</p>
+          <h2 id="contact-title">Say hello</h2>
+          <p>Questions, ideas, internship offers: write to me and I usually reply within a few days.</p>
         </div>
         <div class="contact-grid">
           <div class="contact-info reveal">
@@ -302,7 +311,7 @@
             <p class="micro-note" id="cvNote">CV available as a PDF download.</p>
           </div>
 
-          <form class="contact-form reveal reveal--delay" id="contactForm" name="contact" method="POST" action="thanks.html" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+          <form class="contact-form reveal reveal--delay" id="contactForm" name="contact" method="POST" action="/thanks" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
             <input type="hidden" name="form-name" value="contact">
             <div class="form-row">
               <div class="form-field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your name"><small class="field-error" id="nameError"></small></div>
@@ -311,7 +320,7 @@
             <div class="form-field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required minlength="3" maxlength="120" placeholder="What would you like to discuss?"><small class="field-error" id="subjectError"></small></div>
             <div class="form-field"><label for="message">Message</label><textarea id="message" name="message" rows="7" required minlength="10" maxlength="3000" placeholder="Write your message..."></textarea><small class="field-error" id="messageError"></small></div>
             <input class="hp-field" id="gotcha" name="bot-field" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" maxlength="100">
-            <button class="button button--primary button--full" type="submit"><span>Send Message</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></button>
+            <button class="button button--primary button--full" type="submit"><span>Send message</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></button>
             <p class="micro-note">By sending this message you agree that I may use your details only to reply to you, as described in the <a href="privacy-policy.html">Privacy Policy</a>.</p>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
@@ -323,9 +332,9 @@
   <footer class="footer">
     <div class="container footer__top">
       <div><a class="brand" href="#home"><span>SAAD</span><span>SHEIKH</span></a><p>Front-End Developer in Training</p></div>
-      <div class="footer__links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#home">Back to Top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></div>
+      <div class="footer__links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="security-policy.html">Security</a><a href="#home">Back to top</a></div>
     </div>
-    <div class="container footer__bottom"><span>© <span id="currentYear"></span> Saad Sheikh. All Rights Reserved.</span><span>Built with HTML · CSS · JavaScript</span></div>
+    <div class="container footer__bottom"><span>© <span id="currentYear"></span> Saad Sheikh. All Rights Reserved.</span><span>Written by hand in HTML, CSS and JavaScript</span></div>
   </footer>
 
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
@@ -355,7 +364,11 @@
     </div>
   </div>
 
-  <script src="js/projects.js?v=portfolio-pro-v18"></script>
-  <script src="js/script.js?v=portfolio-pro-v28"></script>
+  <script src="js/projects.js?v=portfolio-pro-v19"></script>
+  <script src="js/scene.js?v=scene-v4"></script>
+  <script src="js/script.js?v=theme-v6"></script>
+  <script src="js/immersive.js?v=3d-v4"></script>
+  <script src="js/premium.js?v=premium-v2"></script>
+  <script src="js/orbit.js?v=orbit-v1"></script>
 </body>
 </html>

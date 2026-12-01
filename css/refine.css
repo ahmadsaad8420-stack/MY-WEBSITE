@@ -1,0 +1,361 @@
+/* refine-v1 — final layer. Loaded last, so it settles every conflict left by the older layers.
+   Goals: lighter blues, 3D glass name, rings in front, a smooth theme switch, calmer and more human type. */
+
+/* ---------- 1. Colour: lighter, clearer blues ---------- */
+:root, [data-theme="light"] {
+  --accent: #4C97FF;
+  --accent-light: #2F78E0;      /* small text and links: still readable on white, much softer than before */
+  --accent-rgb: 76,151,255;
+  --soft-blue-1: #8CC3FF;
+  --soft-blue-2: #4C97FF;
+  --soft-blue-ink: #2A6FD0;
+}
+[data-theme="dark"] {
+  --accent: #5AA2FF;
+  --accent-light: #9AD7FF;
+  --accent-rgb: 90,162,255;
+  --soft-blue-1: #9CCBFF;
+  --soft-blue-2: #5AA2FF;
+  --soft-blue-ink: #9AD7FF;
+}
+html body .button--primary,
+html[data-theme="light"] body .button--primary {
+  background: linear-gradient(145deg, #7BB5FF, #4C97FF 70%); border-color: transparent; color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 rgba(60,125,225,.55), 0 14px 26px -12px rgba(76,151,255,.65);
+  text-transform: none; letter-spacing: 0; font-weight: 700;
+}
+html body .button--primary:hover { background: linear-gradient(145deg, #8FC1FF, #5AA2FF 70%); transform: translateY(-2px); }
+html body .button--primary:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 rgba(60,125,225,.55); }
+html body .button--link, html body .button--secondary { text-transform: none; letter-spacing: 0; font-weight: 700; }
+
+/* icon tiles (About cards, contact, timeline, service) */
+html body .info-card__icon, html body .contact-card__icon {
+  background: linear-gradient(150deg, #A9D3FF, #5AA2FF); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 16px -8px rgba(76,151,255,.7);
+}
+html body .service-icon { color: var(--soft-blue-ink); background: rgba(var(--accent-rgb), .12); border-color: rgba(var(--accent-rgb), .22); }
+html body .timeline-marker {
+  background: radial-gradient(circle at 32% 28%, #fff 0, #9ECAFF 34%, #5AA2FF 80%);
+  border-color: rgba(255,255,255,.6); color: #fff; box-shadow: inset 0 -3px 6px rgba(40,100,200,.25), 0 8px 16px -6px rgba(76,151,255,.6);
+}
+html[data-theme="light"] body .info-card span, html[data-theme="light"] body .contact-card span { color: #5C6E88; }
+html body .skill-card__top i { color: var(--soft-blue-ink); }
+html body .skill-card__top > span:last-child { background: rgba(var(--accent-rgb), .14); color: var(--soft-blue-ink); }
+html body .scroll-progress { background: linear-gradient(90deg, #8CC3FF, #5AA2FF); }
+html body .hero__intro, html body .hero__role { color: var(--muted); }
+html[data-theme="light"] body .hero__role { color: #4A5C78; }
+
+/* ---------- 2. The 3D glass rings now sit in front of the page ---------- */
+html body .scene-canvas { z-index: 60; opacity: .92; }
+html[data-theme="light"] body .scene-canvas { opacity: .85; }
+@media (max-width: 760px) { html body .scene-canvas { opacity: .55 !important; } }
+/* the old flat CSS decorations are gone: the WebGL scene carries all the 3D now */
+html body .deco3d, html body .skill-floats, html body .holo-base { display: none !important; }
+html body .scene-vignette { z-index: 0; }
+
+/* ---------- 3. Smoothness: remove the paint-heavy effects ---------- */
+html body :is(.section-heading h2, .goals-copy h2, .github-card h2) { filter: none; text-shadow: none; }
+html body .eyebrow { display: none; }
+html body .skills-orbit-wrap { filter: none; }
+html[data-theme] body :is(.info-card,.service-card,.skill-card,.timeline-card,.contact-card,.goal-list article,.github-card,.learning-dashboard,.contact-form,.project-card,.about-photo-card) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; transform-style: flat;
+}
+html[data-theme] body :is(.info-card,.skill-card,.timeline-card,.contact-card,.goal-list article,.github-card,.learning-dashboard,.contact-form,.project-card) {
+  background: linear-gradient(160deg, rgba(var(--glass-rgb), .9), rgba(var(--glass-rgb), .72));
+}
+html body :is(.hero__glow, .photo-tag, .photo-hello, .orbit-tag, .project-badge) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body .deco3d::before, html body .deco3d::after { display: none; }
+html body main > .section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+html body main > #home { content-visibility: visible; }
+html body .cursor-glow { will-change: transform; }
+/* cards: one cheap lift on hover, no 3D re-projection */
+@media (hover: hover) and (pointer: fine) {
+  html body :is(.service-card,.skill-card,.timeline-card,.contact-card,.info-card,.goal-list article,.github-card):hover { transform: translateY(-4px); }
+}
+
+/* Theme switch: a cross-fade of two snapshots instead of re-animating every element */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: revert !important; }
+html.no-anim *, html.no-anim *::before, html.no-anim *::after { transition: none !important; }
+html body { transition: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .38s; animation-timing-function: cubic-bezier(.3,.7,.2,1); mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+/* the 3D canvas is not given its own transition layer: a named layer is painted above the whole page, which made the shapes jump to the front during a theme switch */
+
+/* ---------- 4. The name: a real 3D glass effect ---------- */
+html body .hero h1.glass-name {
+  background: none; -webkit-text-fill-color: initial; color: inherit; filter: none; animation: none; transform: none; text-shadow: none;
+  -webkit-text-stroke: 0; perspective: none; transform-style: flat;
+  display: block; margin: 6px 0 14px; font-size: clamp(3.6rem, 9.4vw, 7.8rem); line-height: .92; letter-spacing: -.045em; font-weight: 800; text-transform: uppercase;
+  --hx: 28%; --hy: 20%;
+}
+.gl {
+  position: relative; display: block; width: fit-content; isolation: isolate; padding: 0 .04em .05em 0;
+  color: transparent; -webkit-text-fill-color: transparent;
+  /* body of the glass: tinted, see-through, brighter on top */
+  background: linear-gradient(172deg, rgba(255,255,255,.92) 0%, rgba(176,214,255,.78) 34%, rgba(92,160,255,.62) 70%, rgba(150,200,255,.8) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,.95);
+  paint-order: stroke fill;
+}
+/* soft coloured shadow under the letters: gives thickness and the refracted-light look */
+.gl::before {
+  content: attr(data-text); position: absolute; inset: 0; z-index: -1; padding: inherit;
+  -webkit-text-fill-color: rgba(60,130,235,.5); color: rgba(60,130,235,.5); -webkit-text-stroke: 0;
+  background: none; transform: translate(.045em, .075em); filter: blur(.05em);
+}
+/* specular highlight that follows the pointer, plus a hard edge light on the top-left */
+.gl::after {
+  content: attr(data-text); position: absolute; inset: 0; padding: inherit; z-index: 1; pointer-events: none;
+  -webkit-text-fill-color: transparent; color: transparent; -webkit-text-stroke: 0;
+  background:
+    radial-gradient(circle at var(--hx, 28%) var(--hy, 20%), rgba(255,255,255,.95) 0, rgba(255,255,255,.35) 14%, transparent 34%),
+    linear-gradient(180deg, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 46%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.gl--blue {
+  background: linear-gradient(172deg, rgba(204,229,255,.95) 0%, rgba(120,181,255,.85) 36%, rgba(52,128,240,.78) 72%, rgba(110,175,255,.9) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-stroke-color: rgba(255,255,255,.9);
+}
+.gl--blue::before { -webkit-text-fill-color: rgba(40,105,215,.55); color: rgba(40,105,215,.55); }
+/* light page: add a thin darker rim so white glass never disappears into a light background */
+html[data-theme="light"] .gl { filter: drop-shadow(0 0 .6px rgba(36,100,200,.9)) drop-shadow(0 .06em .1em rgba(40,100,210,.2)); }
+html[data-theme="dark"] .gl {
+  background: linear-gradient(172deg, rgba(255,255,255,.62) 0%, rgba(160,205,255,.34) 40%, rgba(80,150,255,.22) 75%, rgba(170,215,255,.4) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 1.5px rgba(205,230,255,.85);
+  filter: drop-shadow(0 .08em .16em rgba(60,130,255,.35));
+}
+html[data-theme="dark"] .gl--blue {
+  background: linear-gradient(172deg, rgba(190,222,255,.7) 0%, rgba(90,160,255,.45) 45%, rgba(50,120,240,.3) 80%, rgba(120,185,255,.5) 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+html[data-theme="dark"] .gl::before { -webkit-text-fill-color: rgba(60,130,255,.4); color: rgba(60,130,255,.4); }
+@media (forced-colors: active) { .gl, .gl--blue { color: CanvasText; -webkit-text-fill-color: CanvasText; background: none; filter: none; } .gl::before, .gl::after { display: none; } }
+
+/* ---------- 5. Hero details ---------- */
+html body .hero__role { font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -.01em; }
+html body .status-pill { font-weight: 600; }
+html body .social-links { gap: 10px; flex-wrap: wrap; row-gap: 12px; margin-top: 26px; }
+html body .social-label { font-size: 15px; font-weight: 600; color: var(--muted); margin-right: 2px; }
+html body .social-links a { width: 42px; height: 42px; flex: 0 0 42px; transform: none; }
+html body .social-links a:hover { transform: translateY(-3px); }
+
+/* ---------- 6. Human, quieter type: no tracked caps, no accent words ---------- */
+html body .section-heading h2, html body .goals-copy h2, html body .github-card h2 {
+  font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -.035em; font-weight: 800; color: var(--text); background: none; -webkit-text-fill-color: initial;
+}
+html body .section-heading h2 span, html body .goals-copy h2 span, html body .github-card h2 span { color: inherit; background: none; -webkit-text-fill-color: initial; }
+html body .section-heading > p { color: var(--muted); font-size: 1.06rem; }
+html body .skill-group__title { text-transform: none; letter-spacing: -.01em; font-size: 1.05rem; color: var(--text); }
+html body .skill-group__title::before, html body .skill-group__title::after { display: none; }
+html body .skill-card__top > span:last-child { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
+html body .dashboard__header { letter-spacing: 0; font-size: 14px; font-weight: 700; color: var(--text); }
+html body .dashboard__title { font-size: 1.5rem; margin: 30px 0 22px; }
+html body .learning-list div { font-size: 14px; }
+html body .contact-card span, html body .form-field label, html body .project-category, html body .info-card > span {
+  text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600;
+}
+html body .project-badge { text-transform: none; letter-spacing: 0; font-weight: 600; }
+html body .timeline-card > span { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 13px; color: var(--soft-blue-ink); }
+html body .about-photo-caption strong { font-size: 15px; font-weight: 600; }
+html body .scroll-cue span { letter-spacing: .08em; }
+
+/* What I do: an open list, not four identical cards */
+html body .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; max-width: 980px; margin-inline: auto; }
+html[data-theme] body .service-card {
+  display: flex; gap: 18px; align-items: flex-start; padding: 28px 4px; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0;
+  background: none !important; box-shadow: none !important; min-height: 0; backdrop-filter: none;
+}
+html body .service-card::before, html body .service-card::after, html body .service-card .edge-glow { display: none; }
+html body .service-card:hover { transform: none !important; }
+html body .service-icon { margin: 2px 0 0; flex: 0 0 48px; width: 48px; height: 48px; font-size: 18px; }
+html body .service-card h3 { margin: 0 0 6px; font-size: 1.15rem; }
+html body .service-card p { margin: 0; color: var(--muted); }
+html body .goal-list article { gap: 0; }
+@media (max-width: 760px) { html body .service-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 7. Skills globe ---------- */
+html body .skills-orbit { animation: none; transform: none; touch-action: pan-y; cursor: grab; width: min(86vw, 440px); }
+html body .skills-orbit.is-dragging { cursor: grabbing; }
+html body .skills-orbit::before { animation: none; rotate: none; transform: rotateX(72deg); border: 1px solid rgba(var(--accent-rgb), .38); inset: 4%; box-shadow: none; z-index: 0; }
+html body .skills-orbit::after { animation: none; rotate: none; transform: rotateY(72deg); border: 1px solid rgba(var(--accent-rgb), .22); inset: 4%; box-shadow: none; z-index: 0; }
+html body .orbit-core {
+  animation: none; transform: none; inset: 33%; z-index: 4;
+  background: radial-gradient(circle at 32% 24%, #E6F3FF 0%, #8CC3FF 30%, #4C97FF 66%, #2F78E0 100%);
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: inset -10px -14px 24px rgba(30,90,200,.35), inset 0 2px 10px rgba(255,255,255,.7), 0 18px 40px -12px rgba(76,151,255,.75);
+}
+html body .orbit-core span { color: #fff; text-shadow: 0 2px 8px rgba(20,70,170,.55); letter-spacing: .1em; }
+html body .orbit-core small { color: #fff; opacity: .92; text-shadow: 0 1px 6px rgba(20,70,170,.55); letter-spacing: .1em; font-size: .5rem; }
+html body .skills-orbit.orbit-js .orbit-tag {
+  left: 50%; top: 50%; right: auto; bottom: auto; animation: none; translate: none; will-change: transform, opacity;
+  background: linear-gradient(150deg, rgba(var(--glass-rgb), .95), rgba(var(--glass-rgb), .8)); color: var(--text);
+  border: 1px solid rgba(var(--accent-rgb), .35); border-radius: 12px; font-weight: 700; letter-spacing: 0; font-size: .8rem; white-space: nowrap; user-select: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 10px 22px -12px rgba(40,100,210,.5);
+}
+html[data-theme="light"] body .skills-orbit.orbit-js .orbit-tag { color: #17376b; background: linear-gradient(150deg, #fff, #EAF3FF); }
+html body .skills-orbit-wrap > p { font-size: .9rem; letter-spacing: 0; }
+html body .skill-card .skill-icon:has(.fa-js), html body .icon3d:has(.fa-js) {
+  background: linear-gradient(145deg, #fff, #eaf1fb); color: #d9a800; border: 1px solid rgba(255,255,255,.7);
+}
+html body .motion-help-mobile { display: none; }
+@media (hover: none), (pointer: coarse) { html body .motion-help-desktop { display: none; } html body .motion-help-mobile { display: inline; } }
+
+/* ---------- 8. Light mode surfaces: softer, less grey ---------- */
+html[data-theme="light"] body .about-photo-card { box-shadow: 0 24px 50px -28px rgba(40,100,210,.45); }
+html[data-theme="light"] body .project-card .project-visual { border-color: rgba(var(--accent-rgb), .25); }
+html[data-theme="light"] body .footer { background: linear-gradient(180deg, rgba(var(--accent-rgb), .06), rgba(255,255,255,.7)); border-top-color: rgba(var(--accent-rgb), .25); }
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.service-card,.skill-card,.timeline-card,.contact-card,.info-card,.goal-list article,.github-card):hover { transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* ---------- 9. Overrides that need extra weight (older layers use [data-theme] selectors) ---------- */
+html[data-theme] body :is(.info-card__icon, .skill-icon, .service-icon, .contact-card__icon):not([class*="--"]) {
+  background: linear-gradient(150deg, #93C6FF, #4C97FF); color: #fff; border: 1px solid rgba(255,255,255,.7);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 8px 16px -8px rgba(76,151,255,.65);
+}
+html[data-theme] body .service-icon { background: rgba(var(--accent-rgb), .13); color: var(--soft-blue-ink); border-color: rgba(var(--accent-rgb), .25); box-shadow: none; }
+html[data-theme] body .skill-card .skill-icon { background: linear-gradient(145deg, #fff, #EAF3FF); }
+html[data-theme] body .contact-card:has(.fa-location-dot) .contact-card__icon { background: linear-gradient(150deg, #93C6FF, #4C97FF); }
+html[data-theme] body .timeline-marker { background: radial-gradient(circle at 32% 28%, #fff 0, #A9D2FF 34%, #5AA2FF 82%); color: #fff; }
+
+/* About: photo and four cards share one calm height */
+html body .about-bottom-grid { grid-template-columns: minmax(240px, .72fr) minmax(0, 1.28fr); align-items: stretch; }
+html body .about-bottom-grid .about-photo-card { aspect-ratio: 4 / 4.6; min-height: 0; height: auto; max-height: 470px; align-self: start; }
+html body .about-bottom-grid .info-grid { align-content: start; }
+html body .about-bottom-grid .info-card { height: auto; min-height: 0; }
+@media (max-width: 820px) { html body .about-bottom-grid { grid-template-columns: 1fr; } html body .about-bottom-grid .about-photo-card { max-height: none; } }
+
+/* Globe proportions */
+html body .orbit-core { inset: 35%; }
+
+/* Projects: flat, undistorted previews; lighter filter chips */
+html body .project-card .project-visual, html body .project-card .project-body { transform: none; }
+html body .project-category { display: none; }
+html body .project-top { justify-content: flex-start; }
+html body .filter-button { font-weight: 600; }
+html body .filter-button:hover, html body .filter-button.active,
+html[data-theme] body .filter-button.active { background: linear-gradient(145deg, #7BB5FF, #4C97FF); border-color: transparent; color: #fff; }
+
+/* ---------- 10. Water-smooth: animate only what is on screen ---------- */
+html.js main > section:not(.deco-on) *, html.js main > section:not(.deco-on) *::before, html.js main > section:not(.deco-on) *::after,
+html.js .footer:not(.deco-on) *, html.js .footer:not(.deco-on) *::before, html.js .footer:not(.deco-on) *::after { animation-play-state: paused !important; }
+html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after, html.no-anim *, html.no-anim *::before, html.no-anim *::after { animation-play-state: paused !important; }
+/* decorative loops that cost more than they add */
+html body .edge-glow, html body .edge-glow::before, html body .edge-glow::after { animation: none !important; }
+html body .service-icon, html body .contact-card__icon { animation: none !important; }
+html body .timeline-marker, html body .timeline-marker::before, html body .timeline-marker::after,
+html body .timeline-item.is-reached .timeline-marker, html body .timeline-item.is-reached .timeline-marker::after { animation: none !important; }
+html body .footer::before, html body .footer::after { animation: none !important; }
+html body .hero h1.glass-name { animation: none !important; }
+
+/* ---------- 11. Cards stay level: kill the leftover permanent tilt rules ---------- */
+html[data-theme] body :is(.info-card,.service-card,.skill-card,.timeline-card,.goal-list article,.contact-card,.github-card,.learning-dashboard,.contact-form,.project-card).reveal.revealed,
+html[data-theme] body :is(.info-card,.service-card,.skill-card,.timeline-card,.goal-list article,.contact-card,.github-card,.learning-dashboard,.contact-form,.project-card) {
+  transform: translateY(var(--lift, 0px));
+  perspective: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme] body :is(.service-card):hover { transform: none; }
+  html[data-theme] body :is(.skill-card,.timeline-card,.contact-card,.info-card,.goal-list article,.github-card,.project-card):hover { transform: translateY(-4px); }
+}
+html body .service-grid, html body .project-grid { perspective: none; }
+html body .service-card:nth-child(n), html body .project-card:nth-child(n) { --tilt-y: 0deg; --tilt-x: 0deg; }
+
+@media (max-width: 760px) {
+  html body .hero h1.glass-name { font-size: clamp(3.6rem, 19vw, 5.6rem); }
+  html body .scene-canvas { opacity: .32 !important; }
+}
+
+/* contact icons keep each platform's colour */
+html[data-theme] body .contact-card--whatsapp .contact-card__icon { background: linear-gradient(145deg, #4be58a, #25b860); }
+html[data-theme] body .contact-card--telegram .contact-card__icon { background: linear-gradient(145deg, #55c4f5, #2a9ad6); }
+html[data-theme] body .contact-card--messenger .contact-card__icon { background: #fff; }
+html[data-theme] body .contact-card:has(.fa-envelope) .contact-card__icon { background: linear-gradient(145deg, #f47b72, #e0483a); }
+html[data-theme] body .contact-card:has(.fa-phone) .contact-card__icon { background: linear-gradient(145deg, #4fd07f, #1f9a50); }
+
+/* ---------- 12. Final: logo-style name, 3D objects back in the background ---------- */
+html body .scene-canvas { z-index: 0; opacity: .9; }
+html[data-theme="light"] body .scene-canvas { opacity: .8; }
+html body .hero h1.logo-name { margin: 4px 0 18px; line-height: 0; font-size: 0; }
+.logo-name img { display: block; width: min(560px, 100%); height: auto; }
+.logo-name__dark { display: none !important; }
+html[data-theme="dark"] .logo-name__dark { display: block !important; filter: drop-shadow(0 10px 28px rgba(60,130,255,.35)); }
+html[data-theme="dark"] .logo-name__light { display: none; }
+html[data-theme="light"] .logo-name__light { filter: drop-shadow(0 12px 22px rgba(40,100,210,.25)); }
+@media (max-width: 760px) { .logo-name img { width: min(86vw, 420px); } }
+
+/* ---------- 13. Spacing rhythm: no dead bands between sections ---------- */
+/* One consistent vertical rhythm instead of 120px above + 120px below every section. */
+html body main > .section { padding-block: clamp(56px, 7vw, 88px); }
+html body .section-heading { margin-bottom: clamp(28px, 4vw, 40px); }
+html body .hero { min-height: min(100svh, 820px); padding-bottom: clamp(40px, 6vw, 72px); }
+@media (max-width: 900px) { html body .hero { min-height: 0; } }
+
+/* The portrait cut-out ends at the waist. Fade it out instead of leaving a hard edge over an empty band. */
+/* The mask lives on the <img>; the shadow is applied one level up so the mask cannot clip it into a box. */
+html body .hero-photo-3d .profile-photo {
+  filter: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 78%, rgba(0,0,0,.55) 90%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 78%, rgba(0,0,0,.55) 90%, transparent 100%);
+}
+html body .hero-photo-3d .hero-photo-btn { filter: drop-shadow(0 24px 26px rgba(2,8,24,.3)) drop-shadow(0 0 30px rgba(var(--accent-rgb), .2)); }
+html body .hero-photo-3d .photo-tag { bottom: 9%; }
+
+/* Projects: four cards sit in a balanced 2x2 grid (was 3 + one orphan with an empty slot). */
+html body .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 700px) { html body .project-grid { grid-template-columns: 1fr; } }
+
+/* Skills: an odd last card spans the full row instead of leaving a hole (2-column layouts). */
+@media (max-width: 760px) {
+  html body .skill-group__grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* GitHub stats: only show the counters that carry information. */
+html body .gh-stats:has(> div:only-child) { grid-template-columns: minmax(0, 260px); justify-content: center; }
+html body .gh-repos a strong { overflow-wrap: anywhere; }
+
+/* ---------- 14. Light theme: surfaces that stand out from the background ---------- */
+/* In light mode the cards were 72-90% transparent white on a pale-blue page, so they melted into it.
+   Solid white surfaces, a visible blue-tinted edge and a layered shadow make every block read as a highlighted panel. */
+html[data-theme="light"] body {
+  --lt-edge: rgba(37, 99, 235, .24);
+  --lt-shadow: 0 1px 2px rgba(16, 32, 57, .08), 0 10px 28px rgba(37, 99, 235, .14), 0 22px 44px rgba(16, 32, 57, .08);
+  --lt-shadow-hover: 0 2px 4px rgba(16, 32, 57, .10), 0 16px 36px rgba(37, 99, 235, .22), 0 30px 56px rgba(16, 32, 57, .10);
+}
+html[data-theme="light"] body main > .section--alt {
+  background: linear-gradient(180deg, transparent, rgba(37, 99, 235, .09) 18%, rgba(37, 99, 235, .09) 82%, transparent);
+}
+html[data-theme="light"] body :is(.info-card, .service-card, .skill-card, .timeline-card, .contact-card, .goal-list article,
+  .github-card, .learning-dashboard, .contact-form, .project-card, .about-photo-card, .gh-stats > div, .gh-repos a) {
+  background: #fff;
+  border: 1px solid var(--lt-edge);
+  box-shadow: var(--lt-shadow);
+}
+html[data-theme="light"] body :is(.info-card, .skill-card, .timeline-card, .goal-list article, .project-card, .gh-repos a, .contact-card) {
+  position: relative;
+  border-left: 4px solid var(--accent);
+}
+html[data-theme="light"] body .service-card { border-left: 4px solid var(--accent); }
+html[data-theme="light"] body :is(.info-card, .skill-card, .timeline-card, .goal-list article, .project-card, .service-card, .contact-card, .gh-repos a):hover {
+  box-shadow: var(--lt-shadow-hover);
+  border-color: rgba(37, 99, 235, .5);
+}
+/* Small labels get a tinted fill so they read as highlights too. */
+html[data-theme="light"] body :is(.timeline-card > span, .skill-card__top > span:last-child, .project-badge, .tech-tags span, .filter-button:not(.active)) {
+  background: rgba(37, 99, 235, .12);
+  color: #1d4ed8;
+  border: 1px solid rgba(37, 99, 235, .28);
+}
+html[data-theme="light"] body .orbit-tag {
+  background: #fff; color: #1d3a73; border: 1px solid var(--lt-edge); box-shadow: var(--lt-shadow); opacity: 1;
+}
+html[data-theme="light"] body .timeline-marker { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 5px rgba(37, 99, 235, .14); }
+html[data-theme="light"] body :is(.contact-form input, .contact-form textarea) { background: #f4f8ff; border: 1px solid rgba(37, 99, 235, .28); }
+html[data-theme="light"] body :is(.contact-form input, .contact-form textarea):focus { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, .2); }
+html[data-theme="light"] body .site-header .navbar { border: 1px solid var(--lt-edge); box-shadow: var(--lt-shadow); background: rgba(255, 255, 255, .92); }
+html[data-theme="light"] body .service-card { background: #fff !important; border: 1px solid var(--lt-edge) !important; border-left: 4px solid var(--accent) !important; box-shadow: var(--lt-shadow) !important; border-radius: 18px; padding: 22px; }
+/* The "Learning right now" panel is as tall as its content, not stretched to the skills column (no empty white block). */
+html body .learning-dashboard { align-self: start !important; height: auto !important; min-height: 0 !important; }

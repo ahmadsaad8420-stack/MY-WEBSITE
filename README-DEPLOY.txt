@@ -1,65 +1,54 @@
-SAAD SHEIKH PORTFOLIO
-=====================
+SAAD SHEIKH PORTFOLIO - DEPLOYMENT NOTES
+========================================
 
-Static, dependency-free portfolio prepared for Netlify. No build command or
-package installation is required; netlify.toml publishes this folder directly.
+Static site: plain HTML, CSS and JavaScript. No build step, no npm packages, no
+third-party scripts. Primary host: Netlify, primary domain https://saadsheikh.bond
 
-DEPLOY
-------
-1. Sign in to Netlify and create a site from this folder or its Git repository.
-2. For a Git deploy, use the folder containing this file as the base directory,
-   leave the build command empty, and set the publish directory to ".".
-3. Connect saadsheikh.bond as the primary domain and enable HTTPS. The
-   _redirects file sends the default saadsheikh.netlify.app host to this domain.
-4. After the first deploy, open the live site and test every page and form.
+DEPLOY (Netlify)
+1. Create a Netlify site from this folder or its Git repo. Build command: empty. Publish directory: "."
+2. Add saadsheikh.bond as the primary domain and enable HTTPS (DNS must be verified).
+   _redirects then sends saadsheikh.netlify.app and www.saadsheikh.bond to https://saadsheikh.bond/.
+3. Site settings > Forms: make sure form detection is on. The form is named "contact".
+   Configure an email notification if you want messages forwarded to your inbox.
+4. After deploying, send one real test message and check it appears in the Forms panel.
+5. Test the headers (for example with securityheaders.com or browser DevTools > Network) after every change to _headers.
 
-LOCAL PREVIEW
--------------
-Sub-pages use root-relative links (/about, /css/...). Preview with a local server, for example
-`npx serve .` or `python3 -m http.server`, rather than double-clicking the .html files.
+FILES THAT ARE NETLIFY-SPECIFIC
+netlify.toml, _headers (security headers + CSP + caching), _redirects (domain redirects, clean URLs).
+Other hosts ignore them and need equivalent configuration.
 
 CONTACT FORM
-------------
-The form uses Netlify Forms. Enable form detection in the Netlify site settings,
-deploy, then submit a test message and confirm it appears in the Forms panel.
-Configure a notification if messages should also be forwarded by email.
-The form does not submit to a backend when opened as a local file or hosted
-without Netlify Forms.
+Netlify Forms. index.html posts with fetch() to "/" and shows success only when Netlify answers with HTTP 2xx.
+contact.html uses a normal form POST and redirects to /thanks. Spam protection: honeypot field "bot-field" plus
+Netlify's own spam filtering. Netlify does not offer custom rate-limiting on Forms; the 30-second client cooldown
+is a convenience only. If spam becomes a problem, enable reCAPTCHA in Netlify Forms settings (this needs a CSP change).
+The form does not work on GitHub Pages or a local server (the page then falls back to opening the visitor's email app).
 
-SECURITY AND HOSTING
---------------------
-Netlify reads response headers from _headers and publish settings from
-netlify.toml. If you deploy to another host, configure equivalent HTTPS,
-security headers, clean URLs and form processing there; the Netlify files alone
-do not configure another provider.
+3D SCENE (js/scene.js)
+One shared, dependency-free WebGL 1 canvas behind the whole page. It was deliberately NOT migrated to Three.js:
+the scene is decorative (low-poly solids, rings, particles), a library would add ~600 KB and the existing strict CSP
+(script-src 'self') works unchanged. Quality tiers full / lite / mobile are at the top of the file (Q = {...}).
+Fallbacks: no WebGL, Save-Data, or context loss -> CSS gradient background (html.no-webgl);
+prefers-reduced-motion -> one static frame. The scene pauses when the tab is hidden.
 
-CUSTOM DOMAIN
--------------
-The first rules in _redirects send saadsheikh.netlify.app and www.saadsheikh.bond to
-https://saadsheikh.bond/ (they only work once saadsheikh.bond is added as the primary
-domain in Netlify > Domain management and DNS is verified).
-The canonical URLs, sitemap, Open Graph metadata and redirects use
-https://saadsheikh.bond/. If you use another domain, update those values in the
-HTML files, sitemap.xml, robots.txt, security.txt and _redirects before launch.
+SERVICE WORKER / PWA
+sw.js is a "kill switch" that removes any caches left by older versions of the site. The site does NOT install a
+service worker and has NO offline mode. manifest.json only provides name, colours and icons. Keep sw.js for a few
+more weeks, then delete it (also remove its /sw.js rule in _headers).
 
-WHAT IS INCLUDED
-----------------
-- Responsive pages, keyboard-friendly navigation and reduced-motion support.
-- Lightweight CSS 3D portrait/card interactions, an interactive skills orbit and a
-  dependency-free animated 3D particle field in the hero.
-- Netlify Forms, privacy and terms pages, a custom 404 page and thank-you page.
-- PWA manifest, offline service worker, sitemap, robots.txt and security.txt.
-- Locally hosted fonts/icons with their license files.
-- Project cards include previews for the Scientific Calculator, Sheikh Weather,
-  QR Studio and My Website.
-- Contact forms are processed by Netlify Forms only after deployment to Netlify.
-  For a local preview or another host, use the direct email and messaging links;
-  that host must provide its own form-processing service.
+CUSTOM DOMAIN CHANGE
+Canonical URLs, Open Graph tags, sitemap.xml, robots.txt, security.txt and _redirects all use https://saadsheikh.bond.
+Replace it in all of them if the domain changes.
 
-BEFORE SHARING THE SITE
------------------------
-- Verify the CV and public contact details are current and intended to be public.
-- Keep the four published project entries and their preview images in
-  js/projects.js and assets/images/projects/ up to date.
-- Confirm Netlify form detection, notifications, domain redirects and HTTPS.
-- Re-test the site on a phone, keyboard-only navigation, and reduced-motion mode.
+GITHUB PAGES (secondary, optional)
+Internal links are relative, so the pages open from https://ahmadsaad8420-stack.github.io/MY-WEBSITE/ .
+Limits: no security headers/CSP, no clean URLs (about.html instead of /about), no working contact form, no redirects.
+Canonical and social-preview URLs still point to saadsheikh.bond. Use it only as a backup preview.
+
+LOCAL PREVIEW
+python3 -m http.server 8000  then open http://localhost:8000  (index.html and sub-pages work; /about style URLs need Netlify).
+
+BEFORE SHARING
+- Confirm the CV, phone number and email are meant to be public.
+- Confirm the CV lists only projects that are published on the site (Calculator, Weather, QR Studio) and add others only when they are real.
+- See docs/AUDIT-REPORT.md for findings, tests run and known limitations.

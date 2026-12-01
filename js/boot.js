@@ -5,9 +5,9 @@ try {
   const t = localStorage.getItem("saad-theme");
   document.documentElement.dataset.theme = t === "light" || t === "dark"
     ? t
-    : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    : "dark"; // the immersive design is dark-first; a visitor's saved choice still wins
 } catch {
-  document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = "dark";
 }
 // Safety net: if anything in script.js fails, never leave the full-screen loader covering the page.
 document.addEventListener("DOMContentLoaded", () => {

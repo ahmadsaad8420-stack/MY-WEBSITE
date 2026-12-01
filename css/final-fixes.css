@@ -1,0 +1,113 @@
+/* final-fixes.css - loaded last. Vivid buttons, glass icon tiles, brand-coloured contact icons, greeting line, dark-mode readability. */
+
+/* 1. Primary buttons: bright azure-to-cyan with a glossy glass sheen (white bold text) */
+html[data-theme] body .button--primary,
+html[data-theme] body .filter-button.active {
+  background: linear-gradient(180deg, rgba(255,255,255,.28) 0, rgba(255,255,255,0) 48%), linear-gradient(135deg, #1b66f5 0%, #1f8cff 55%, #25b4ff 100%) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .45) !important;
+  text-shadow: 0 1px 2px rgba(6, 40, 120, .45);
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 #1459c9, 0 16px 28px -12px rgba(31,140,255,.8) !important;
+}
+html[data-theme] body .button--primary:hover,
+html[data-theme] body .filter-button.active:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,.34) 0, rgba(255,255,255,0) 48%), linear-gradient(135deg, #2a72ff 0%, #2f98ff 55%, #3ac0ff 100%) !important;
+  transform: translateY(-2px);
+}
+html[data-theme] body .button--primary:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 #1459c9 !important; }
+/* inactive filter pill (Web): light glass with readable text */
+html[data-theme] body .filter-button:not(.active) {
+  background: rgba(255,255,255,.55); border: 1px solid rgba(60,130,255,.35); color: #0f4fc2; font-weight: 700;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html[data-theme="dark"] body .filter-button:not(.active) { background: rgba(120,185,255,.12); border-color: rgba(140,200,255,.35); color: #bfe0ff; }
+
+/* 2. Icon tiles (About cards, skills, services, Journey markers): frosted glass with a vivid glyph */
+html[data-theme] body :is(.info-card__icon, .skill-icon, .service-icon, .contact-card__icon),
+html[data-theme] body .timeline-marker {
+  background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(176,216,255,.5)) !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  color: #1263ec !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 22px -10px rgba(31,120,255,.55), 0 0 0 1px rgba(31,120,255,.14) !important;
+}
+html[data-theme] body :is(.info-card__icon, .skill-icon, .service-icon, .contact-card__icon, .timeline-marker) i {
+  color: #1263ec !important; filter: drop-shadow(0 2px 5px rgba(31,120,255,.35));
+}
+html[data-theme="dark"] body :is(.info-card__icon, .skill-icon, .service-icon, .contact-card__icon),
+html[data-theme="dark"] body .timeline-marker {
+  background: linear-gradient(145deg, rgba(120,190,255,.30), rgba(40,110,255,.14)) !important;
+  border: 1px solid rgba(150,210,255,.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 0 22px -4px rgba(60,150,255,.6) !important;
+}
+html[data-theme="dark"] body :is(.info-card__icon, .skill-icon, .service-icon, .contact-card__icon, .timeline-marker) i {
+  color: #8fd0ff !important; filter: drop-shadow(0 0 6px rgba(90,180,255,.7));
+}
+html[data-theme] body .timeline-marker { box-shadow: 0 0 0 5px rgba(var(--accent-rgb), .14), 0 10px 20px -8px rgba(31,120,255,.6) !important; }
+
+/* Contact icons keep each app's own colour and logo */
+html[data-theme] body .contact-card:has(.fa-whatsapp) .contact-card__icon { background: linear-gradient(145deg, #3cf08a, #14a84b) !important; border-color: rgba(255,255,255,.55) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 20px -8px rgba(20,168,75,.7) !important; }
+html[data-theme] body .contact-card:has(.fa-telegram) .contact-card__icon { background: linear-gradient(145deg, #4cc3ff, #1d8fe0) !important; border-color: rgba(255,255,255,.55) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 20px -8px rgba(29,143,224,.7) !important; }
+html[data-theme] body .contact-card:has(.fa-envelope) .contact-card__icon { background: linear-gradient(145deg, #ff7a6b, #e0372c) !important; border-color: rgba(255,255,255,.55) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 20px -8px rgba(224,55,44,.7) !important; }
+html[data-theme] body .contact-card:has(.fa-phone) .contact-card__icon { background: linear-gradient(145deg, #45d37f, #1b8f45) !important; border-color: rgba(255,255,255,.55) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 20px -8px rgba(27,143,69,.7) !important; }
+html[data-theme] body .contact-card:is(:has(.fa-whatsapp), :has(.fa-telegram), :has(.fa-envelope), :has(.fa-phone)) .contact-card__icon i { color: #fff !important; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+html[data-theme] body .contact-card--messenger .contact-card__icon { background: #fff !important; border-color: rgba(31,120,255,.35) !important; }
+
+/* 3. Hero greeting "Hi, I'm" (replaces the old internship badge) */
+html body .hero__greeting {
+  display: block; margin: 0 0 4px; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none;
+  font-size: clamp(22px, 3.2vw, 32px); font-weight: 700; letter-spacing: -.01em; color: var(--text);
+}
+html body .hero__greeting .hero__wave { display: inline-block; margin-left: 6px; transform-origin: 70% 70%; }
+@media (prefers-reduced-motion: no-preference) {
+  html body .hero__greeting .hero__wave { animation: heroWave 2.6s ease-in-out 1.2s 2; }
+}
+@keyframes heroWave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+
+/* 4. Dark mode: name logo stays crisp, with a soft light halo instead of a muddy shadow */
+html[data-theme="dark"] body .logo-name__dark { filter: drop-shadow(0 6px 22px rgba(70, 150, 255, .45)) drop-shadow(0 0 2px rgba(255, 255, 255, .25)); }
+@media (max-width: 760px) { html body .hero__greeting { margin-top: 26px; font-size: 24px; } }
+
+/* ---- Fixes round 2 ---- */
+/* Search and theme buttons: space between them on desktop */
+html body .nav-actions { gap: 10px; margin-left: 8px; }
+
+/* Skills (wide screens): Tools & Workflow (3 cards) and Engineering (1 card) share one row, so no empty side space */
+@media (min-width: 1100px) {
+  html body .skill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); align-content: start; gap: 0 12px; }
+  html body .skill-group__title { margin: 0 0 12px; }
+  html body .skill-group[aria-label="Front-End Core"] > .skill-group__grid { margin-bottom: 26px; }
+  html body .skill-group { display: contents; }
+  html body .skill-group__title { grid-column: span 1; }
+  html body .skill-group[aria-label="Front-End Core"] > .skill-group__title { grid-row: 1; grid-column: 1 / -1; }
+  html body .skill-group[aria-label="Front-End Core"] > .skill-group__grid { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html body .skill-group[aria-label^="Tools"] > .skill-group__title { grid-row: 3; grid-column: 1 / span 3; }
+  html body .skill-group[aria-label^="Tools"] > .skill-group__grid { grid-row: 4; grid-column: 1 / span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body .skill-group[aria-label="Engineering"] > .skill-group__title { grid-row: 3; grid-column: 4; }
+  html body .skill-group[aria-label="Engineering"] > .skill-group__grid { grid-row: 4; grid-column: 4; grid-template-columns: 1fr; }
+  html body .skill-group > .skill-group__grid { align-items: stretch; }
+}
+
+/* What I do: keep the accent side border in dark mode, like light mode */
+html[data-theme="dark"] body .service-card {
+  background: rgba(255,255,255,.04) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-left: 4px solid var(--accent) !important;
+  border-radius: 18px; padding: 22px;
+}
+
+/* ---- Fixes round 3 ---- */
+/* GitHub repo cards: three per row, centred, same height */
+html body .gh-repos { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin-inline: auto; align-items: stretch; }
+html body .gh-repos a:not(:hover) { transform: none !important; }
+html body .gh-repos a { height: 100%; align-content: start; }
+html body .gh-stats { justify-content: center; }
+@media (max-width: 900px) { html body .gh-repos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { html body .gh-repos { grid-template-columns: minmax(0, 1fr); } }
+
+/* Learning dashboard: same top and bottom as the skill cards beside it */
+@media (min-width: 1051px) {
+  html body .skills-layout { align-items: stretch; }
+  html body .learning-dashboard { align-self: stretch !important; height: auto !important; margin-top: 0; display: flex; flex-direction: column; justify-content: space-between; }
+}

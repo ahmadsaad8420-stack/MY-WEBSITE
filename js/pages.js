@@ -30,7 +30,7 @@
   toggle?.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light", true));
   const systemTheme = matchMedia("(prefers-color-scheme: dark)");
   systemTheme.addEventListener?.("change", event => {
-    if (!themeWasChosen) setTheme(event.matches ? "dark" : "light", false);
+    /* dark-first: system theme changes no longer override the default */
   });
 
   function setMenu(open) {
@@ -60,6 +60,7 @@
     const href = targets[el.dataset.contact];
     if (!href) return;
     el.setAttribute("href", href);
+    if (el.hasAttribute("data-fill-text") && el.dataset.contact === "email") el.textContent = email;
     if (href.startsWith("https:")) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener noreferrer"); }
   });
 

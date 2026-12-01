@@ -1921,3 +1921,21 @@ body { background-image: radial-gradient(ellipse at 82% 4%, rgba(36,126,255,.075
   .hero__actions { margin: 16px 0 14px; }
   .hero-photo-3d { width: min(460px, 100%, calc((100svh - 205px) * .822)) !important; }
 }
+
+/* Accessibility: skip link meets 4.5:1 contrast (white on dark blue) */
+.skip-link{background:#0a4bb8;color:#fff}
+
+/* Accessibility (final pass): light theme text/button contrast >= 4.5:1.
+   Pale-blue accent text and white-on-light-blue buttons measured about 2-3:1. */
+:root[data-theme="light"] { --accent-light: #0b57c9; }
+html[data-theme="light"] .button--primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-color: transparent; }
+
+/* Accessibility: gradient headline text in the light theme (the cyan/lavender ends were below 3:1 on the pale background) */
+:root[data-theme="light"] .hero h1 span,
+:root[data-theme="light"] .section-heading h2 span,
+:root[data-theme="light"] .goals-copy h2 span,
+:root[data-theme="light"] .github-card h2 span,
+:root[data-theme="light"] .hero__content h1 span {
+  background: linear-gradient(105deg, #1d4ed8 8%, #0b6bcb 52%, #5b3fd1 94%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}

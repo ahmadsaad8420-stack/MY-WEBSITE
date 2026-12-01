@@ -6,8 +6,13 @@ http://www.saadsheikh.bond/*      https://saadsheikh.bond/:splat  301!
 
 /.well-known/security.txt  /security.txt  200!
 
-# Deployment notes and config are not part of the public site
+# Deployment notes, source backups and config are not part of the public site
 /README-DEPLOY.txt /404.html 404!
+/GITHUB-PAGES-DEPLOY.txt /404.html 404!
+/backup-original/* /404.html 404!
+/backup-original /404.html 404!
+/docs/*            /404.html 404!
+/docs              /404.html 404!
 /netlify.toml      /404.html 404!
 /_headers          /404.html 404!
 /_redirects        /404.html 404!
@@ -19,3 +24,4 @@ http://www.saadsheikh.bond/*      https://saadsheikh.bond/:splat  301!
 /privacy-policy.html   /privacy-policy 301!
 /terms.html            /terms          301!
 /thanks.html           /thanks         301!
+/security-policy.html  /security-policy 301!

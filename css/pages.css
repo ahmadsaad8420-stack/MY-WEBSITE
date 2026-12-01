@@ -90,3 +90,7 @@ tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .page::before, .page::after { box-shadow: none; }
 }
+
+/* Accessibility: in the light theme, body links need >=4.5:1 on the pale background */
+html[data-theme="light"] .page a:not(.button){color:#0b4fc4}
+html[data-theme="light"] .page a:not(.button):hover{color:#083a91}

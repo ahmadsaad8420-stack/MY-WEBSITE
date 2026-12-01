@@ -26,7 +26,7 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || location.
 // Project data lives in js/projects.js (replace "#" with real URLs only when they exist).
 
 const esc = t => String(t ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-const safeUrl = u => (/^https?:\/\//i.test(String(u)) ? esc(u) : "#");
+const safeUrl = u => (/^https:\/\//i.test(String(u)) ? esc(u) : "#");
 
 const qs = (selector, parent = document) => parent.querySelector(selector);
 const qsa = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -68,7 +68,7 @@ function initTheme() {
   let savedTheme = null;
   try { savedTheme = localStorage.getItem("saad-theme"); } catch { /* use system preference */ }
   themeWasChosen = savedTheme === "light" || savedTheme === "dark";
-  const theme = themeWasChosen ? savedTheme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const theme = themeWasChosen ? savedTheme : "dark"; // dark-first design
   setTheme(theme, false); // only a visitor's own choice is saved
 }
 
@@ -85,13 +85,28 @@ function setTheme(theme, persist = true) {
   }
 }
 
-themeToggle.addEventListener("click", () => {
-  setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
-});
+// Theme switch without a freeze: the old version animated every element on the page at once.
+// Now the browser takes two snapshots (old and new theme) and cross-fades them on the GPU.
+// Browsers without View Transitions simply switch instantly with all CSS transitions paused for that moment.
+function switchTheme() {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced && typeof document.startViewTransition === "function") {
+    root.classList.add("theme-vt");
+    const vt = document.startViewTransition(() => setTheme(next));
+    vt.finished.finally(() => root.classList.remove("theme-vt"));
+    return;
+  }
+  root.classList.add("no-anim");
+  setTheme(next);
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-anim")));
+}
+themeToggle.addEventListener("click", switchTheme);
 
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 systemTheme.addEventListener?.("change", event => {
-  if (!themeWasChosen) setTheme(event.matches ? "dark" : "light", false);
+  /* dark-first: system theme changes no longer override the default */
 });
 
 function updateScrollUI() {
@@ -173,6 +188,12 @@ function createMockVisual(type) {
   if (type === "portfolio") {
     return `<div class="project-visual project-visual--image project-visual--portfolio" aria-hidden="true"><img src="assets/images/projects/live-portfolio.webp" alt="" loading="lazy" decoding="async"></div>`;
   }
+  if (type === "keyforge") {
+    return `<div class="project-visual project-visual--image" aria-hidden="true"><img src="assets/images/projects/keyforge.webp" alt="" loading="lazy" decoding="async"></div>`;
+  }
+  if (type === "cardify") {
+    return `<div class="project-visual project-visual--image" aria-hidden="true"><img src="assets/images/projects/cardify-3d.webp" alt="" loading="lazy" decoding="async"></div>`;
+  }
   return `<div class="project-visual" aria-hidden="true"><div class="mock-browser"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-content"><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-grid"><span></span><span></span><span></span></div><div class="mock-grid"><span></span><span></span><span></span></div></div></div></div>`;
 }
 
@@ -187,7 +208,7 @@ function projectCard(project, index) {
   return `<article class="project-card reveal" data-categories="${categories}" data-index="${index}">
     ${createMockVisual(project.visual)}
     <div class="project-body">
-      <div class="project-top"><span class="project-badge">${esc(String(project.type || "Demo Project").toUpperCase())}</span><span class="project-category">${esc(project.category[0])}</span></div>
+      <div class="project-top"><span class="project-badge">${esc(String(project.type || "Demo project"))}</span><span class="project-category">${esc(project.category[0])}</span></div>
       <h3>${esc(project.title)}</h3>
       <p>${esc(project.description)}</p>
       <div class="tech-list">${tech}</div>
@@ -392,7 +413,7 @@ contactForm.addEventListener("submit", event => {
     const submitButton = qs("button[type=submit]", contactForm);
     if (siteData.formEndpoint) {
       // Spam traps: filled honeypot, or a form "filled" in under 3 seconds (bots).
-      if (qs("#gotcha")?.value) { contactForm.reset(); setFormStatus(formStatus, "Thank you! Your message has been sent.", "ok"); return; }
+      if (qs("#gotcha")?.value) { setFormStatus(formStatus, "Your message was not sent. Please try again or use the email link above.", "error"); return; }
       // Too fast to be a person: ask to retry instead of silently dropping a real message.
       if (Date.now() - formOpenedAt < 3000) { setFormStatus(formStatus, "Please wait a moment and press Send again.", "error"); return; }
       // Simple client-side cooldown against double/rapid submits.
@@ -620,7 +641,7 @@ function setupGithub() {
   const box = qs("#githubStats");
   if (!box) return;
   const user = siteData.github.split("/").filter(Boolean).pop();
-  const cacheKey = "saad-gh-cache";
+  const cacheKey = "saad-gh-cache-v2";
   const ttl = 6 * 60 * 60 * 1000; // 6 hours: avoids burning GitHub's 60 req/hour/IP anonymous limit (many mobile users share one IP)
   let cached = null, stale = null;
   try {
@@ -632,15 +653,62 @@ function setupGithub() {
   } catch { /* ignore */ }
   const load = cached ? Promise.resolve(cached) : Promise.all([
     fetch(`https://api.github.com/users/${user}`).then(r => { if (!r.ok) throw 0; return r.json(); }),
-    fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=4`).then(r => { if (!r.ok) throw 0; return r.json(); })
+    fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=12`).then(r => { if (!r.ok) throw 0; return r.json(); })
   ]).then(data => { try { localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), d: data })); } catch { /* ignore */ } return data; }).catch(err => { if (stale) return stale; throw err; });
+  // Repo names/descriptions come from GitHub as free text: show them as clean plain text
+  // (strip markdown markers and leading emoji, turn "-MY-REPO-" into "MY REPO").
+  const tidyName = n => String(n || "").replace(/^[-_.\s]+|[-_.\s]+$/g, "").replace(/[-_]+/g, " ").trim() || "Repository";
+  const tidyText = t => String(t || "").replace(/[*_`#>]+/g, "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s+/g, " ").trim();
+  const isGithubUrl = u => /^https:\/\/github\.com\//i.test(String(u));
   load.then(([profile, repos]) => {
+    // A counter of 0 says nothing useful, so only real numbers are shown.
     const stats = [["Public repos", profile.public_repos], ["Followers", profile.followers], ["Following", profile.following]]
-      .map(([k, v]) => `<div><strong>${Number(v) || 0}</strong><span>${k}</span></div>`).join("");
-    const list = repos.filter(r => !r.fork).map(r => `<a href="${safeUrl(r.html_url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(r.name)}</strong><span>${esc(r.description || r.language || "Repository")}</span></a>`).join("");
-    box.innerHTML = `<div class="gh-stats">${stats}</div>${list ? `<div class="gh-repos">${list}</div>` : ""}`;
+      .filter(([, v]) => Number(v) > 0)
+      .map(([k, v]) => `<div><strong>${Number(v)}</strong><span>${k}</span></div>`).join("");
+    const list = repos.filter(r => !r.fork && isGithubUrl(r.html_url)).slice(0, 6).map(r => `<a href="${safeUrl(r.html_url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(tidyName(r.name))}</strong><span>${esc(tidyText(r.description) || r.language || "Repository")}</span></a>`).join("");
+    addGithubProjects(repos, user);
+    if (!stats && !list) { box.hidden = true; return; }
+    box.innerHTML = `${stats ? `<div class="gh-stats">${stats}</div>` : ""}${list ? `<div class="gh-repos">${list}</div>` : ""}`;
     box.hidden = false;
   }).catch(() => { box.hidden = true; });
+}
+
+
+// ===== Auto-add new GitHub repositories to the Projects section =====
+// Curated entries in js/projects.js stay first. Any other public, non-fork repo shows up as a card too.
+function addGithubProjects(repos, user) {
+  if (!Array.isArray(repos) || !projectGrid) return;
+  const known = new Set(projects.map(p => String(p.github || "").toLowerCase().replace(/\/$/, "")));
+  const words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+  let added = 0;
+  repos.forEach(r => {
+    if (!r || r.fork || r.archived || projects.length >= 12) return;
+    if (String(r.name).toLowerCase() === String(user).toLowerCase()) return; // profile README repo
+    const url = String(r.html_url || "");
+    if (!/^https:\/\/github\.com\//i.test(url) || known.has(url.toLowerCase())) return;
+    const name = String(r.name || "").replace(/^[-_.\s]+|[-_.\s]+$/g, "").replace(/[-_]+/g, " ").trim() || "Repository";
+    const desc = String(r.description || "").replace(/[*_`#>]+/g, "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s+/g, " ").trim();
+    const home = /^https:\/\//i.test(String(r.homepage || "")) ? r.homepage : "";
+    const pages = r.has_pages ? `https://${String(user).toLowerCase()}.github.io/${r.name}/` : "";
+    projects.push({
+      title: name,
+      type: "Web Project",
+      category: ["web"],
+      description: desc || "A project I published on GitHub.",
+      technologies: [r.language || "HTML", ...(Array.isArray(r.topics) ? r.topics.slice(0, 3) : [])],
+      features: [r.language ? `Written in ${r.language}` : "Built by hand", "Source code is open on GitHub"],
+      visual: "auto",
+      github: url,
+      demo: home || pages
+    });
+    known.add(url.toLowerCase());
+    added++;
+  });
+  if (!added) return;
+  const intro = qs("#projects-intro");
+  if (intro) intro.textContent = `${words[projects.length] || projects.length} things I've built and published. The code for each one is open on GitHub.`;
+  const active = qs(".filter-button.active");
+  renderProjects(active?.dataset.filter || "all");
 }
 
 // ===== Optional sections: only shown when real data exists =====
@@ -663,7 +731,7 @@ function setupCommandMenu() {
   const go = id => () => qs(id)?.scrollIntoView({ behavior: "smooth" });
   const commands = [
     ["Go to Home", go("#home")], ["Go to About", go("#about")], ["Go to What I Do", go("#what-i-do")], ["Go to Skills", go("#skills")], ["Go to Journey", go("#journey")], ["Go to Goals", go("#goals")], ["Go to Projects", go("#projects")], ["Go to Contact", go("#contact")],
-    ["Toggle dark / light theme", () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light")],
+    ["Toggle dark / light theme", switchTheme],
     ["Download CV", () => { window.location.href = "assets/cv/Saad-Sheikh-CV.pdf"; }],
     ["Open GitHub", () => window.open(siteData.github, "_blank", "noopener")],
     ["Open Facebook", () => window.open(siteData.facebook, "_blank", "noopener")],
@@ -748,11 +816,6 @@ function setup3DInteractions() {
       card.addEventListener("pointerleave", () => { card.style.transform = ""; }, { passive: true });
     });
   }
-  const sphere=qs("#skillsOrbit");
-  if(sphere && matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches){
-    sphere.addEventListener("pointermove",e=>{const r=sphere.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sphere.style.animationPlayState="paused";sphere.style.transform=`rotateX(${(-y*25).toFixed(1)}deg) rotateY(${(x*32).toFixed(1)}deg) scale(1.025)`;},{passive:true});
-    sphere.addEventListener("pointerleave",()=>{sphere.style.animationPlayState="running";sphere.style.transform="";},{passive:true});
-  }
 }
 
 function setupHeroScene() {
@@ -761,6 +824,8 @@ function setupHeroScene() {
   const visual = qs(".hero__visual");
   const ctx = canvas?.getContext("2d");
   if (!canvas || !section || !visual || !ctx) return;
+  // The shared WebGL scene (js/scene.js) replaces this 2D globe; it stays as the lightweight no-WebGL fallback.
+  if (document.documentElement.classList.contains("webgl-on")) { canvas.hidden = true; return; }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mobile = window.matchMedia("(max-width: 700px)").matches;

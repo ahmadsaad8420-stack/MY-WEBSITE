@@ -9,8 +9,8 @@ const projects = [
     technologies: ["HTML", "CSS", "JavaScript"],
     features: ["Scientific calculations and keyboard support", "Private local calculation history"],
     visual: "calculator",
-    github: "https://github.com/ahmadsaad8420-stack/-SHEIKH-SCIENTIFIC-",
-    demo: "https://ahmadsaad8420-stack.github.io/-SHEIKH-SCIENTIFIC-/"
+    github: "https://github.com/ahmadsaad8420-stack/SHEIKH-SCIENTIFIC",
+    demo: "https://ahmadsaad8420-stack.github.io/SHEIKH-SCIENTIFIC/"
   },
   {
     title: "Sheikh Weather",
@@ -20,8 +20,8 @@ const projects = [
     technologies: ["HTML", "CSS", "JavaScript"],
     features: ["Live weather, hourly and 7-day forecasts", "Air quality, radar and weather alerts"],
     visual: "weather",
-    github: "https://github.com/ahmadsaad8420-stack/-SHEIKH-WEATHER-",
-    demo: "https://ahmadsaad8420-stack.github.io/-SHEIKH-WEATHER-/"
+    github: "https://github.com/ahmadsaad8420-stack/SHEIKH-WEATHER",
+    demo: "https://ahmadsaad8420-stack.github.io/SHEIKH-WEATHER/"
   },
   {
     title: "QR Studio",
@@ -35,6 +35,28 @@ const projects = [
     demo: "https://ahmadsaad8420-stack.github.io/QR-Studio/"
   },
   {
+    title: "KeyForge",
+    type: "Web Tool",
+    category: ["web"],
+    description: "A private password, passphrase, PIN and token generator that runs entirely in your browser.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    features: ["Uses the browser's secure random generator", "No account, no tracking, works offline"],
+    visual: "keyforge",
+    github: "https://github.com/ahmadsaad8420-stack/Kyeforge",
+    demo: "https://ahmadsaad8420-stack.github.io/Kyeforge/"
+  },
+  {
+    title: "Cardify 3D",
+    type: "Web App",
+    category: ["web"],
+    description: "A digital card studio for business, student and employee card designs, with live preview.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    features: ["Live preview, QR contact code and PNG export", "Cards are saved only on your device"],
+    visual: "cardify",
+    github: "https://github.com/ahmadsaad8420-stack/Cardify-3D",
+    demo: "https://ahmadsaad8420-stack.github.io/Cardify-3D/"
+  },
+  {
     title: "My Website",
     type: "Portfolio",
     category: ["web"],
@@ -42,8 +64,8 @@ const projects = [
     technologies: ["HTML", "CSS", "JavaScript"],
     features: ["Personal profile and learning highlights", "Responsive portfolio design"],
     visual: "portfolio",
-    github: "https://github.com/ahmadsaad8420-stack/MY-WEBSITE-",
-    demo: "https://ahmadsaad8420-stack.github.io/MY-WEBSITE-/"
+    github: "https://github.com/ahmadsaad8420-stack/MY-WEBSITE",
+    demo: "https://ahmadsaad8420-stack.github.io/MY-WEBSITE/"
   }
 ];
 
