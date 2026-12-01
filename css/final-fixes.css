@@ -111,3 +111,7 @@ html body .gh-stats { justify-content: center; }
   html body .skills-layout { align-items: stretch; }
   html body .learning-dashboard { align-self: stretch !important; height: auto !important; margin-top: 0; display: flex; flex-direction: column; justify-content: space-between; }
 }
+
+/* Certificates: a single card sits in the centre */
+html body #achievementGrid:has(> :only-child) { grid-template-columns: minmax(0, 440px); justify-content: center; }
+html body #achievements { padding-block: 40px; }

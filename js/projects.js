@@ -71,6 +71,8 @@ const projects = [
 
 // Add REAL entries only. Sections stay hidden while these lists are empty.
 // achievements: { title: "", detail: "", year: "" }
-const achievements = [];
+const achievements = [
+  { title: "CS50: Introduction to Computer Science", detail: "Course completed · Paid certificate pending", year: "Harvard University" }
+];
 // testimonials: { quote: "", name: "", role: "" }
 const testimonials = [];
