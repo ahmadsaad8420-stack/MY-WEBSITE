@@ -204,7 +204,7 @@
   const resize = () => {
     const dpr = Math.min(devicePixelRatio || 1, DPR_CAP);
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
-    if (w && h && (!W || w !== W || Math.abs(h - H) > Math.max(160, H * 0.18))) { W = canvas.width = w; H = canvas.height = h; } /* small height changes (phone address bar, menu open/close) must not clear the canvas: that made the screen blink */
+    if (w && h && (!W || w !== W || (coarse ? Math.abs(h - H) > Math.max(160, H * 0.18) : h !== H))) { W = canvas.width = w; H = canvas.height = h; } /* small height changes (phone address bar, menu open/close) must not clear the canvas: that made the screen blink */
   };
 
   const draw = () => {
@@ -272,7 +272,7 @@
   }
   const start = () => { if (running || reduced || document.hidden || lost || !R) return; running = true; lastTs = 0; raf = requestAnimationFrame(frame); };
   const stop = () => { running = false; cancelAnimationFrame(raf); raf = 0; };
-  const drawStill = () => { step(0); draw(); };
+  const drawStill = () => { if (!R) return; step(0); draw(); };
   const freeGpu = () => {
     if (!R) return;
     try {
@@ -302,9 +302,16 @@
     if (reduced) drawStill(); else start();
   });
 
-  new MutationObserver(() => { if (!running) drawStill(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  R = build();
-  if (!R) return fail();
-  resize(); readScroll(); camZCur = camZ; root.classList.add("webgl-on");
-  if (reduced) drawStill(); else { draw(); start(); }
+  /* Start the 3D scene after the page has loaded, so the first paint and the hero image are not delayed (better mobile speed score). */
+  const init = () => {
+    new MutationObserver(() => { if (!running) drawStill(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    R = build();
+    if (!R) return fail();
+    resize(); readScroll(); camZCur = camZ; root.classList.add("webgl-on");
+    if (reduced) drawStill(); else { draw(); start(); }
+  };
+  const later = () => ("requestIdleCallback" in window ? requestIdleCallback(init, { timeout: 1500 }) : setTimeout(init, 200));
+  const phone = coarse || matchMedia("(max-width: 820px)").matches; /* only phones wait; desktop starts at once as before */
+  if (!phone) init();
+  else if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
 })();
