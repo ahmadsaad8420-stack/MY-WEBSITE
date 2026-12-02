@@ -713,16 +713,11 @@ function addGithubProjects(repos, user) {
 
 // ===== Optional sections: only shown when real data exists =====
 function setupOptionalSections() {
-  const achGrid = qs("#achievementGrid"), tesGrid = qs("#testimonialGrid");
+  const achGrid = qs("#achievementGrid");
     if (achGrid && Array.isArray(achievements) && achievements.length) {
     achGrid.innerHTML = achievements.map(a => `<div class="info-card"><div class="info-card__icon"><i class="fa-solid fa-award" aria-hidden="true"></i></div><span>${esc(a.year)}</span><strong>${esc(a.title)}</strong><small>${esc(a.detail)}</small></div>`).join("");
     qs("#achievements").hidden = false;
     qsa(".reveal", qs("#achievements")).forEach(el => el.classList.add("revealed"));
-  }
-  if (tesGrid && Array.isArray(testimonials) && testimonials.length) {
-    tesGrid.innerHTML = testimonials.map(t => `<figure class="info-card"><blockquote>“${esc(t.quote)}”</blockquote><figcaption><strong>${esc(t.name)}</strong><small>${esc(t.role)}</small></figcaption></figure>`).join("");
-    qs("#testimonials").hidden = false;
-    qsa(".reveal", qs("#testimonials")).forEach(el => el.classList.add("revealed"));
   }
 }
 

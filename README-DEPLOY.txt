@@ -51,4 +51,3 @@ python3 -m http.server 8000  then open http://localhost:8000  (index.html and su
 BEFORE SHARING
 - Confirm the CV, phone number and email are meant to be public.
 - Confirm the CV lists only projects that are published on the site (Calculator, Weather, QR Studio) and add others only when they are real.
-- See docs/AUDIT-REPORT.md for findings, tests run and known limitations.

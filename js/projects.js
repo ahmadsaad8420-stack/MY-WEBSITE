@@ -74,5 +74,3 @@ const projects = [
 const achievements = [
   { title: "CS50: Introduction to Computer Science", detail: "Course completed · Paid certificate pending", year: "Harvard University" }
 ];
-// testimonials: { quote: "", name: "", role: "" }
-const testimonials = [];

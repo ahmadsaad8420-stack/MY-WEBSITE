@@ -11,7 +11,6 @@ http://www.saadsheikh.bond/*      https://saadsheikh.bond/:splat  301!
 /GITHUB-PAGES-DEPLOY.txt /404.html 404!
 /backup-original/* /404.html 404!
 /backup-original /404.html 404!
-/docs/*            /404.html 404!
 /docs              /404.html 404!
 /netlify.toml      /404.html 404!
 /_headers          /404.html 404!
