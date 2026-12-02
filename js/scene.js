@@ -204,7 +204,7 @@
   const resize = () => {
     const dpr = Math.min(devicePixelRatio || 1, DPR_CAP);
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
-    if (w && h && (w !== W || h !== H)) { W = canvas.width = w; H = canvas.height = h; }
+    if (w && h && (!W || w !== W || Math.abs(h - H) > Math.max(160, H * 0.18))) { W = canvas.width = w; H = canvas.height = h; } /* small height changes (phone address bar, menu open/close) must not clear the canvas: that made the screen blink */
   };
 
   const draw = () => {
