@@ -1,7 +1,7 @@
 SAAD SHEIKH PORTFOLIO - DEPLOYMENT NOTES
 ========================================
 
-Static site: plain HTML, CSS and JavaScript. No build step, no npm packages, no
+Static site: plain HTML, CSS and JavaScript. No required build step to deploy (build.py is only for editing), no npm packages, no
 third-party scripts. Primary host: Netlify, primary domain https://saadsheikh.bond
 
 DEPLOY (Netlify)
@@ -20,8 +20,9 @@ Other hosts ignore them and need equivalent configuration.
 CONTACT FORM
 Netlify Forms. index.html posts with fetch() to "/" and shows success only when Netlify answers with HTTP 2xx.
 contact.html uses a normal form POST and redirects to /thanks. Spam protection: honeypot field "bot-field" plus
-Netlify's own spam filtering. Netlify does not offer custom rate-limiting on Forms; the 30-second client cooldown
-is a convenience only. If spam becomes a problem, enable reCAPTCHA in Netlify Forms settings (this needs a CSP change).
+Netlify's own spam filtering (Akismet), a 3-second minimum fill time and a 30-second client cooldown. Google reCAPTCHA was
+REMOVED on purpose: it loaded ~190 KiB of third-party JavaScript on every page view, slowed the mobile score and needed
+google.com in the CSP. If spam ever becomes a problem, re-enable it in Netlify (Forms > Spam) or add Cloudflare Turnstile.
 The form does not work on GitHub Pages or a local server (the page then falls back to opening the visitor's email app).
 
 3D SCENE (js/scene.js)
@@ -45,9 +46,16 @@ Internal links are relative, so the pages open from https://ahmadsaad8420-stack.
 Limits: no security headers/CSP, no clean URLs (about.html instead of /about), no working contact form, no redirects.
 Canonical and social-preview URLs still point to saadsheikh.bond. Use it only as a backup preview.
 
+EDITING CSS / JS (IMPORTANT)
+Edit only the files in src/css and src/js, then run:  python3 build.py
+It minifies them into css/main.<hash>.css, css/sub.<hash>.css and js/*.<hash>.js and updates every HTML page.
+The hash changes whenever the content changes, which is why _headers can cache these files for a year (immutable).
+Images and icons are also cached for a year: when you replace one, give the new file a NEW NAME (e.g. photo-v2.webp).
+
 LOCAL PREVIEW
 python3 -m http.server 8000  then open http://localhost:8000  (index.html and sub-pages work; /about style URLs need Netlify).
 
 BEFORE SHARING
 - Confirm the CV, phone number and email are meant to be public.
-- Confirm the CV lists only projects that are published on the site (Calculator, Weather, QR Studio) and add others only when they are real.
+- Keep the CV project list in step with js/projects.js.
+- New GitHub repos are NOT added to Projects automatically; add them in src/js/projects.js and run build.py.

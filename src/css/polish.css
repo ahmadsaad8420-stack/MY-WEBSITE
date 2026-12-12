@@ -1,0 +1,77 @@
+/* polish-v1: readability, touch targets, smooth scrolling on phones, focus visibility */
+
+/* Keyboard focus is always visible (accessibility) */
+html body :focus-visible { outline: 2px solid var(--accent-light, #5aa0ff); outline-offset: 3px; border-radius: 6px; }
+
+/* Body text: comfortable measure and line height */
+html body p { max-width: 68ch; }
+html body p, html body li { line-height: 1.7; }
+
+@media (max-width: 760px) {
+  /* Readable small labels (nothing below 12px) */
+  html body .eyebrow, html body .photo-tag, html body .photo-hello,
+  html body .orbit-tag, html body .hero-eyebrow { font-size: 12.5px; letter-spacing: .08em; }
+  html body .orbit-tag { font-size: 12px; }
+
+  /* Touch targets at least 44px tall */
+  html body .project-card a, html body .project-card button,
+  html body .project-card .btn, html body .footer a, html body .contact-card a {
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* Smooth scrolling on phones: no live blur behind the sticky header or cards */
+  html body .site-header.scrolled { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html body .photo-tag, html body .photo-hello { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+  /* The 3D layer stays a soft backdrop so it never fights body text */
+  html body .scene-canvas { opacity: .3 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+
+/* Remaining touch targets: footer links, copy buttons, brand link (phone widths) */
+@media (max-width: 760px) {
+  html body [aria-label^="Copy"], html body .site-footer a, html body .footer__links a,
+  html body .brand, html body .site-brand { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+  html body .footer a, html body .site-footer a { padding-block: 10px; }
+}
+
+/* Filter chips and modal close button reach 44px */
+@media (max-width: 760px) {
+  html body .filter-button, html body .modal__close { min-height: 44px; min-width: 44px; }
+  html body .footer__links a { min-height: 44px !important; line-height: 1.4; }
+}
+@media (max-width: 760px) {
+  html body a[href$="privacy-policy.html"], html body a[href$="terms.html"], html body a[href$="security-policy.html"] { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* Hero name: dimensional type, a slow tilt and layered extrusion (CSS only, no script) */
+html body .hero h1 {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: var(--text); color: var(--text);
+  perspective: 900px; transform-style: preserve-3d;
+  animation: nameTilt 9s ease-in-out infinite;
+  text-shadow: 0 1px 0 #d6e8ff, 1px 2px 0 #a9cbf7, 2px 3px 0 #7fb0ef, 3px 4px 0 #5a93e0, 4px 5px 0 #3f78cc, 5px 6px 0 #2f62b3, 6px 7px 0 #244f94, 14px 22px 34px rgba(0,0,0,.5);
+}
+html body .hero h1 span {
+  background: none; -webkit-text-fill-color: #6fb6ff; color: #6fb6ff;
+  text-shadow: 1px 2px 0 #1a5fc0, 2px 4px 0 #1754ad, 3px 6px 0 #144a9a, 4px 8px 0 #113f85, 5px 10px 0 #0e3570;
+}
+html[data-theme="light"] body .hero h1 span { text-shadow: 1px 2px 0 #0d4aa8, 2px 4px 0 #0c4198, 3px 6px 0 #0b3a88, 4px 8px 0 #0a3278, 16px 22px 30px rgba(10,50,120,.3); }
+@keyframes nameTilt { 0%,100% { transform: rotateX(4deg) rotateY(-7deg); } 50% { transform: rotateX(-3deg) rotateY(7deg); } }
+
+/* Skills orbit: calm sway instead of a continuous spin; the core breathes */
+html body #skillsOrbit::before { animation: orbitSway 14s ease-in-out infinite; }
+html body #skillsOrbit::after { animation: orbitSway 18s ease-in-out infinite reverse; }
+@keyframes orbitSway { 0%,100% { rotate: -9deg; } 50% { rotate: 9deg; } }
+html body .orbit-core { animation: corePulse 5.5s ease-in-out infinite; }
+@keyframes corePulse { 0%,100% { scale: 1; } 50% { scale: 1.04; } }
+html body .orbit-tag { animation-duration: 6.4s; }
+html body .orbit-tag:nth-child(even) { animation-delay: -2.2s; }
+html body .orbit-tag:nth-child(3n) { animation-delay: -4.1s; }
+@media (prefers-reduced-motion: reduce) {
+  html body .hero h1, html body .orbit-core { animation: none !important; }
+  html body #skillsOrbit::before, html body #skillsOrbit::after { animation: none !important; }
+}

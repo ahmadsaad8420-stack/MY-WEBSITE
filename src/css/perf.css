@@ -1,0 +1,29 @@
+/* perf.css: loaded last. Performance and accessibility fixes found with PageSpeed Insights. */
+
+/* 1. Intro loader is skipped on phones, Save-Data and reduced-motion (decided in boot.js before first paint). */
+html.skip-intro .site-loader { display: none !important; }
+html.skip-intro body.is-loading { overflow: auto; }
+
+/* 2. Hero entrance: opacity + translate only (both compositor-friendly). The old version animated filter: blur(),
+      which runs on the main thread and delayed the Largest Contentful Paint. */
+@keyframes heroRise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+.js .hero__content > * { animation-duration: .6s; }
+.js .hero__content > :nth-child(n) { animation-delay: 0s; }
+/* The name logo is the LCP element: it must never start invisible. */
+.js .hero__content > .logo-name { animation: none; opacity: 1; translate: none; }
+
+/* 3. Footer line: animate transform instead of background-position (non-composited animation). */
+.footer::before { background-size: 100% 100%; animation: none; }
+
+/* 4. Keep hero text readable before the web font arrives. */
+.hero__intro, .hero__role { overflow-wrap: anywhere; }
+
+/* Keep the 3D scene behind the text */
+html body .scene-canvas { z-index: 0; }
+html body #main-content, html body .footer { position: relative; z-index: 1; }
+/* All seven social icons on one row on phones */
+@media (max-width: 480px) {
+  html body .social-links { column-gap: 6px; }
+  html body .social-links a { width: 36px; height: 36px; flex: 0 0 36px; }
+}
+@media (max-width: 760px) { html body .scene-canvas { opacity: .25 !important; } }
